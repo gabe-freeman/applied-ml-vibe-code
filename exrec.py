@@ -5,7 +5,7 @@ The notebook calls these so each step is written once:
   1. Loading      recofit_inventory(), load_recofit()
   2. Features     window_features()  (one 2 s window -> one feature vector)
   3. Label groups label_group()  (active exercise / static hold or stretch / not exercise)
-  4. Evaluation   subject_cv()  (folds split by person)  and  leaky_random_split()
+  4. Evaluation   subject_cv()  (folds split by person)
   5. Saving       save_result()  (every reported number goes to results/<name>.json)
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ import numpy as np
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn.model_selection import GroupKFold, StratifiedKFold
+from sklearn.model_selection import GroupKFold
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
@@ -178,15 +178,6 @@ def subject_cv(X, y, groups, n_splits=10):
            "chance": round(1.0 / n_classes, 4)}
     return res, preds
 
-
-def leaky_random_split(X, y, repeats=2):
-    """The WRONG way, on purpose: random 5-fold split of windows, ignoring who they came from.
-    Overlapping windows of the same recording land in train and test, so this measures memory."""
-    accs = [accuracy_score(y[te], make_model().fit(X[tr], y[tr]).predict(X[te]))
-            for seed in range(repeats)
-            for tr, te in StratifiedKFold(5, shuffle=True, random_state=seed).split(X, y)]
-    return {"labelled": "LEAKY random-window split (not a generalisation estimate)",
-            "accuracy": round(float(np.mean(accs)), 4), "accuracy_std": round(float(np.std(accs)), 4)}
 
 
 # ============================================================ 5. saving

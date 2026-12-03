@@ -2,7 +2,6 @@
  "people / hours recorded": "94 / 78.1",
  "windows used / labels": "28,786 / 63",
  "chance (63 labels)": "0.0159",
- "random split (LEAKY)": "0.868",
  "overall, split by person (63 labels)": "0.6687",
  "overall macro F1": "0.6269",
  "active windows, same model": "0.6919",
