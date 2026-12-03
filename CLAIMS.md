@@ -26,6 +26,12 @@ dummy baseline = 0.125.
 | acc+gyro ablation | 0.642 ± 0.044 | `ablation_ptx.py channels` |
 | acc only ablation | 0.573 ± 0.042 | `ablation_ptx.py channels` |
 | Scaler fitted globally vs in-fold | 0.419 vs 0.419 | `ablation_ptx.py leak` |
+| Chest-only, fixed placement (8 classes) | 0.632 ± 0.067 | `results/unit_ablation.json` |
+| Per-unit: u3 thigh/upper-arm | 0.832 | `results/unit_ablation.json` |
+| Per-unit: u2 shin/forearm | 0.707 | `results/unit_ablation.json` |
+| Per-unit: u1 shin/hip | 0.630 | `results/unit_ablation.json` |
+| Per-unit: u4 thigh/shoulder | 0.577 | `results/unit_ablation.json` |
+| Forearm unit on arm exercises only (3 classes, chance 0.33) | 0.710 | `results/unit_ablation.json` |
 | RecoFit, 94 subjects, 63 classes, LOSO | 0.660 ± 0.029 | `README.md` §5 / `prototype_recofit.py` |
 | RecoFit random window split | 0.858 ± 0.005 | `README.md` §5 / `prototype_recofit.py` |
 | RecoFit chance | 0.016 | 1/63 |

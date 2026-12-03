@@ -32,6 +32,41 @@ is the project: it is the difference between measuring recognition and measuring
 The model learns **motion, not posture**: jumping jacks and shoulder press transfer across people at
 0.90+, while static stretches and rest fall to 0.01–0.10. That is a limitation with a mechanism.
 
+## Sensor placement (and why it matters for a watch)
+
+The paper's Figure 4 (Yurtman & Barshan, *Comput. Methods Programs Biomed.* 117(2):189–207, 2014;
+PDF at `ee.bilkent.edu.tr/~billur/publ_list/cmpb14.pdf`) defines **two configurations**, and the unit
+numbers do **not** mean the same body location in both:
+
+| Unit | (a) leg exercises | (b) arm exercises |
+|---|---|---|
+| 1 | right shin / ankle | hip / thigh |
+| 2 | left shin / ankle | forearm |
+| 3 | left thigh | upper arm |
+| 4 | right thigh | shoulder |
+| 5 | chest | chest |
+
+Consequences, all measured (`results/unit_ablation.json`):
+
+- **There is no wrist sensor.** The closest analogue to a watch is unit 2's forearm placement. So PTX
+  cannot validate watch generalisation; RecoFit (single wrist-worn unit) is the honest proxy.
+- **Placement confound, checked.** Because leg and arm exercises use different configurations, a pooled
+  model could be detecting the configuration rather than the movement. Unit 5 is the chest in *both*,
+  so it is the placement-controlled control:
+
+| Model | Accuracy (8 classes, unseen people) |
+|---|---|
+| All five units pooled | 0.643 |
+| **Chest only (u5, fixed placement)** | **0.632** |
+| u3 (thigh / upper arm) | 0.832 |
+| u2 (shin / forearm) | 0.707 |
+| u1 (shin / hip) | 0.630 |
+| u4 (thigh / shoulder) | 0.577 |
+
+The confound costs about **1 point**, so the movement signal is real and not a placement artifact.
+- **Arm exercises only** (3 classes, chance 0.33): upper arm 0.892, **forearm 0.710**, chest 0.669,
+  shoulder 0.642.
+
 ## Why this framing
 
 Sensor-based activity recognition has a trap that is easy to fall into and easy to measure: if you

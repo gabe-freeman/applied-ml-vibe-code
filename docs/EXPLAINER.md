@@ -90,6 +90,38 @@ better, but the 2→3 s gain is within one fold's noise, so we call it a weak pr
 
 ![windows](figures/02_window_length.png)
 
+## Where the sensors actually were (and what that means for a watch)
+
+This matters, because "sensor data" is meaningless without knowing where the sensor sits.
+
+The Physical Therapy dataset used **two different setups**, and the same unit number is a different
+body part in each (paper Figure 4):
+
+| Unit | Leg exercises | Arm exercises |
+|---|---|---|
+| 1 | right shin | hip |
+| 2 | left shin | forearm |
+| 3 | left thigh | upper arm |
+| 4 | right thigh | shoulder |
+| 5 | chest | chest |
+
+Three things follow:
+
+1. **There is no wrist sensor in PTX.** The closest thing to a watch is the forearm unit. That is why
+   RecoFit — a real wrist-worn device — is the better proxy for any watch-based claim, and why our own
+   Apple Watch recordings are the only genuine test.
+2. **We checked whether that difference was cheating for us.** Because arm and leg exercises used
+   different setups, the model could in principle be recognising "which setup" instead of "which
+   movement". Unit 5 is the chest in both, so it is the clean control: chest-only scores **0.632**
+   against **0.643** for all five units. The confound is worth about one point, so the movement signal
+   is real.
+3. **The forearm is a decent but not great stand-in.** On the arm exercises only (3 classes, so 33% is
+   chance), the forearm unit scores **0.710** while the upper arm scores 0.892.
+
+If someone asks "would this work on my watch", the honest answer is: probably yes for big, repeating
+movements, we have not tested it, and the forearm result suggests it will be weaker than our headline
+because a watch moves differently from a chest or thigh sensor.
+
 ## Glossary, because the talk is peer-graded
 
 | Term | What it means here |
