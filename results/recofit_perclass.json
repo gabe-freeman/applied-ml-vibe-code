@@ -1,0 +1,326 @@
+{
+ "dataset": "RecoFit (Microsoft Research), 94 subjects, acc+gyro, 50 Hz",
+ "evaluation": "leave-one-subject-out, 10 folds, RandomForest(300)",
+ "acc": 0.6601,
+ "chance": 0.0159,
+ "n_classes": 63,
+ "per_class": [
+  {
+   "label": "Jumping Jacks",
+   "recall": 0.984,
+   "support": 375
+  },
+  {
+   "label": "Shoulder Press (dumbbell)",
+   "recall": 0.9488,
+   "support": 645
+  },
+  {
+   "label": "Device on Table",
+   "recall": 0.9428,
+   "support": 1398
+  },
+  {
+   "label": "Overhead Triceps Extension",
+   "recall": 0.9089,
+   "support": 615
+  },
+  {
+   "label": "Kettlebell Swing",
+   "recall": 0.9022,
+   "support": 450
+  },
+  {
+   "label": "Plank",
+   "recall": 0.8776,
+   "support": 915
+  },
+  {
+   "label": "Jump Rope",
+   "recall": 0.8667,
+   "support": 450
+  },
+  {
+   "label": "Wall Ball",
+   "recall": 0.858,
+   "support": 345
+  },
+  {
+   "label": "Dip",
+   "recall": 0.8455,
+   "support": 660
+  },
+  {
+   "label": "Squat (hands behind head)",
+   "recall": 0.8413,
+   "support": 315
+  },
+  {
+   "label": "Fast Alternating Punches",
+   "recall": 0.8378,
+   "support": 450
+  },
+  {
+   "label": "Power Boat pose",
+   "recall": 0.8373,
+   "support": 375
+  },
+  {
+   "label": "Elliptical machine",
+   "recall": 0.8333,
+   "support": 330
+  },
+  {
+   "label": "Side Plank Left side",
+   "recall": 0.8267,
+   "support": 375
+  },
+  {
+   "label": "V-up",
+   "recall": 0.8264,
+   "support": 645
+  },
+  {
+   "label": "Band Pull-Down Row",
+   "recall": 0.819,
+   "support": 315
+  },
+  {
+   "label": "Squat Jump",
+   "recall": 0.8187,
+   "support": 375
+  },
+  {
+   "label": "Squat Rack Shoulder Press",
+   "recall": 0.8138,
+   "support": 435
+  },
+  {
+   "label": "Burpee",
+   "recall": 0.8062,
+   "support": 645
+  },
+  {
+   "label": "Two-arm Dumbbell Curl (both arms, not alternating)",
+   "recall": 0.7939,
+   "support": 660
+  },
+  {
+   "label": "Dumbbell Squat (hands at side)",
+   "recall": 0.7933,
+   "support": 450
+  },
+  {
+   "label": "Side Plank Right side",
+   "recall": 0.7893,
+   "support": 375
+  },
+  {
+   "label": "Russian Twist",
+   "recall": 0.7636,
+   "support": 495
+  },
+  {
+   "label": "Lateral Raise",
+   "recall": 0.7622,
+   "support": 450
+  },
+  {
+   "label": "Pushup (knee or foot variation)",
+   "recall": 0.7409,
+   "support": 660
+  },
+  {
+   "label": "Squat (kettlebell / goblet)",
+   "recall": 0.7365,
+   "support": 315
+  },
+  {
+   "label": "Running (treadmill)",
+   "recall": 0.727,
+   "support": 315
+  },
+  {
+   "label": "Rowing machine",
+   "recall": 0.7242,
+   "support": 330
+  },
+  {
+   "label": "Non-Exercise",
+   "recall": 0.705,
+   "support": 1410
+  },
+  {
+   "label": "Squat (arms in front of body, parallel to ground)",
+   "recall": 0.6992,
+   "support": 645
+  },
+  {
+   "label": "Lunge (alternating both legs, weight optional)",
+   "recall": 0.6977,
+   "support": 645
+  },
+  {
+   "label": "Sit-up (hands positioned behind head)",
+   "recall": 0.6899,
+   "support": 645
+  },
+  {
+   "label": "Medicine Ball Slam",
+   "recall": 0.6848,
+   "support": 330
+  },
+  {
+   "label": "Seated Back Fly",
+   "recall": 0.6778,
+   "support": 450
+  },
+  {
+   "label": "Dynamic Stretch (at your own pace)",
+   "recall": 0.623,
+   "support": 435
+  },
+  {
+   "label": "Walk",
+   "recall": 0.6187,
+   "support": 375
+  },
+  {
+   "label": "Crunch",
+   "recall": 0.6133,
+   "support": 450
+  },
+  {
+   "label": "Triceps extension (lying down)",
+   "recall": 0.6091,
+   "support": 330
+  },
+  {
+   "label": "Dumbbell Deadlift Row",
+   "recall": 0.5973,
+   "support": 375
+  },
+  {
+   "label": "Butterfly Sit-up",
+   "recall": 0.5632,
+   "support": 435
+  },
+  {
+   "label": "Tap Left Device",
+   "recall": 0.5603,
+   "support": 755
+  },
+  {
+   "label": "Biceps Curl (band)",
+   "recall": 0.5394,
+   "support": 330
+  },
+  {
+   "label": "Chest Press (rack)",
+   "recall": 0.5365,
+   "support": 315
+  },
+  {
+   "label": "Lawnmower (right arm)",
+   "recall": 0.5079,
+   "support": 315
+  },
+  {
+   "label": "Dumbbell Row (knee on bench) (left arm)",
+   "recall": 0.4622,
+   "support": 225
+  },
+  {
+   "label": "Bicep Curl",
+   "recall": 0.4587,
+   "support": 375
+  },
+  {
+   "label": "Arm Band Adjustment",
+   "recall": 0.4526,
+   "support": 232
+  },
+  {
+   "label": "Triceps Kickback (knee on bench) (right arm)",
+   "recall": 0.4381,
+   "support": 210
+  },
+  {
+   "label": "Triceps Kickback (knee on bench) (label spans both arms)",
+   "recall": 0.4311,
+   "support": 450
+  },
+  {
+   "label": "Sit-ups",
+   "recall": 0.4107,
+   "support": 375
+  },
+  {
+   "label": "Squat",
+   "recall": 0.4027,
+   "support": 375
+  },
+  {
+   "label": "Wall Squat",
+   "recall": 0.3711,
+   "support": 450
+  },
+  {
+   "label": "Dumbbell Row (knee on bench) (label spans both arms)",
+   "recall": 0.3655,
+   "support": 435
+  },
+  {
+   "label": "Triceps Kickback (knee on bench) (left arm)",
+   "recall": 0.3179,
+   "support": 195
+  },
+  {
+   "label": "Lawnmower (left arm)",
+   "recall": 0.2984,
+   "support": 315
+  },
+  {
+   "label": "Pushups",
+   "recall": 0.2693,
+   "support": 375
+  },
+  {
+   "label": "Walking lunge",
+   "recall": 0.2,
+   "support": 375
+  },
+  {
+   "label": "Dumbbell Row (knee on bench) (right arm)",
+   "recall": 0.1956,
+   "support": 225
+  },
+  {
+   "label": "Tap Right Device",
+   "recall": 0.1655,
+   "support": 411
+  },
+  {
+   "label": "Static stretch",
+   "recall": 0.1009,
+   "support": 555
+  },
+  {
+   "label": "Static Stretch (at your own pace)",
+   "recall": 0.0711,
+   "support": 450
+  },
+  {
+   "label": "Rest",
+   "recall": 0.0667,
+   "support": 135
+  },
+  {
+   "label": "Repetitive Stretching",
+   "recall": 0.0136,
+   "support": 220
+  }
+ ],
+ "script": "scripts/recofit_perclass.py",
+ "seed": 42
+}

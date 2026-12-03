@@ -1,21 +1,52 @@
 # Exercise recognition from wearable sensors
 
+**New here? Read [`docs/EXPLAINER.md`](docs/EXPLAINER.md) first — plain language, no jargon.**
+
 CS 4320 (Applied Machine Learning) semester project — Gabe Freeman & Garrett.
 
 **Question:** can a small, classical machine-learning pipeline recognise *which exercise* someone
 is doing from inertial sensor data, well enough to generalise to people the model has never seen?
 
-This project started as a Magic: The Gathering price predictor. It was scrapped after we measured
-that card prices behave as a random walk at a 30-day horizon (see `PRIOR_WORK.md`). The pivot to
-sensor-based exercise recognition kept the parts that worked: a numeric target, a strong naive
-baseline, and an honest evaluation of whether the model beats it.
+## The whole project in one picture
+
+![the leak](docs/figures/01_the_leak.png)
+
+Same features, same model, same data. Split the windows randomly and it scores **98.8%**. Split by
+person — so the model is tested on bodies it has never seen — and it scores **64.3%**. The 34-point gap
+is the project: it is the difference between measuring recognition and measuring memorisation.
+
+![pipeline](docs/figures/00_pipeline.png)
+
+## Results at a glance
+
+| What | Value | Why it matters |
+|---|---|---|
+| Random guessing (8 classes) | 12.5% | the floor any claim must clear |
+| **Honest accuracy, unseen people** | **64.3% ± 4.3** | about 5 of 8 exercises correct |
+| Same model, leaky random split | 98.8% | what a careless pipeline would report |
+| RecoFit, 94 people, 63 classes | 66.0% (chance 1.6%) | the result holds at 41× chance |
+| Accuracy at 20.8% coverage | 89.7% | it is accurate when allowed to abstain |
+
+![per class](docs/figures/05_per_class.png)
+
+The model learns **motion, not posture**: jumping jacks and shoulder press transfer across people at
+0.90+, while static stretches and rest fall to 0.01–0.10. That is a limitation with a mechanism.
 
 ## Why this framing
 
 Sensor-based activity recognition has a trap that is easy to fall into and easy to measure: if you
 split recordings randomly into train and test, overlapping windows from the same session appear in
-both, and the model scores near-perfect while learning nothing about people. We report both
-numbers. The gap between them is the finding.
+both, and the model scores near-perfect while learning nothing about people. We report both numbers.
+The gap between them is the finding.
+
+## Where this came from
+
+This project began as a Magic: The Gathering price predictor and was **abandoned on evidence**: the
+deployed app's own test period showed a 30-day forecast missing by 10.09 percentage points against 10.30
+for predicting no change, with a fair-value median error of 42.4%, and an independent audit found 75% of
+day-to-day prices never move with `corr(trailing 7d, forward 7d) = −0.009`. A negative result we could
+measure was worth more than a positive claim we could not defend. The full account is in
+[`docs/REPORT.md`](docs/REPORT.md).
 
 ## Data
 
@@ -176,6 +207,8 @@ estimate"` so it cannot be quoted as a score by accident.
 
 ## Docs
 
+- `docs/EXPLAINER.md` — **start here.** Plain-language walkthrough: what the project asks, what the
+  numbers mean, what the model can and cannot do, and a glossary for the talk.
 - `docs/REPORT.md` — one-page project report (problem, design, results, limitations).
 - `docs/AI_USAGE.md` — one-page AI usage summary, including five AI outputs we corrected with evidence
   and two we rejected.
