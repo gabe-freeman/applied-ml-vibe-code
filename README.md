@@ -103,6 +103,37 @@ features: per-axis mean/std/min/max/range/median/mean change/share beyond 1 sd/z
 PTX uses **leave-one-subject-out** (5 folds). RecoFit uses **subject-grouped 10-fold** (about 9 unseen
 people per fold).
 
+## Why split by person, not by recording
+
+Both splits are legitimate but they answer different questions, and we measured both on identical
+features and models (`results/cv_grouping.json`, `scripts/cv_grouping.py`):
+
+| What is held out | Accuracy | The claim it supports |
+|---|---|---|
+| Random 2 s windows (leaky) | 0.988 | nothing — memorisation |
+| A whole **recording** (session), same people still in training | 0.574 ± 0.052 | "a clinic with this patient already calibrated" |
+| A whole **person** (leave-one-subject-out) | **0.643 ± 0.043** | "someone we have never recorded" |
+| A whole **sensor placement** (one unit) | 0.266 ± 0.101 | "the device worn somewhere else" |
+
+Two things surprised us:
+
+1. **Splitting by recording is not the easier split.** We expected known-person-new-session to score
+   higher than new-person. It scores lower (0.574 vs 0.643). The plausible mechanism is that the
+   binding constraint is not *who* the person is but *how the sensor was mounted that day*: a sensor
+   reattached at a slightly different angle changes the signal more than swapping to a different body
+   does. That is consistent with two independent results — rotating the device collapses accuracy to
+   0.145, and holding out a whole placement gives 0.266.
+2. **The split label is only as good as your understanding of the grouping.** `GroupKFold` assigns
+   groups *contiguously*, and PTX sessions are ordered subject/exercise/unit, so a naive "session
+   split" silently held out entire sensor units — a different experiment than its label claimed. We
+   caught this only by printing the fold composition, and it is why the numbers above use an explicit
+   `StratifiedGroupKFold(shuffle=True)` for the recording split.
+
+We report the person split as the headline because it is the one that matches the deployment claim
+(a new user), not because it is the most flattering. Here it happens to be *more* flattering than the
+recording split, which is the opposite of the usual direction and the kind of thing worth saying out
+loud rather than assuming.
+
 ## Detailed results (PTX, acc+gyro, random forest, unseen people)
 
 **Models**
