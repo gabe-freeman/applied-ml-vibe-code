@@ -36,6 +36,11 @@ dummy baseline = 0.125.
 | RecoFit random window split | 0.858 ± 0.005 | `README.md` §5 / `prototype_recofit.py` |
 | RecoFit chance | 0.016 | 1/63 |
 
+**Caution on the per-unit rows.** For units 1–4 the body location differs between the leg and arm
+configurations, so class identity is confounded with sensor location and those numbers are inflated —
+u3's 0.832 is not evidence that the thigh is the best sensor. **Only the chest (u5, 0.632) is
+placement-clean**, and only it should be quoted as evidence.
+
 ## Claims we are NOT making
 
 - That this transfers to Gabe's or Garrett's Apple Watch. Not tested yet (`E6` in the plan is the

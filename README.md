@@ -64,6 +64,13 @@ Consequences, all measured (`results/unit_ablation.json`):
 | u4 (thigh / shoulder) | 0.577 |
 
 The confound costs about **1 point**, so the movement signal is real and not a placement artifact.
+
+**Read the per-unit rows with care.** For units 1–4 the body location *changes* between the two
+configurations, so for those units class identity is perfectly correlated with sensor location: a model
+can partly answer "which exercise" by noticing "which body part am I on". That inflates their scores —
+which is why u3 (the highest, 0.832) is not evidence that the thigh is the best sensor. **Only unit 5 is
+placement-clean**, because the chest is the chest in both configurations. If one number from this table
+is quoted, it should be 0.632.
 - **Arm exercises only** (3 classes, chance 0.33): upper arm 0.892, **forearm 0.710**, chest 0.669,
   shoulder 0.642.
 
