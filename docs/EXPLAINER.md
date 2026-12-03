@@ -22,6 +22,8 @@ So the interesting question isn't "can we classify exercises". It's "**how much 
 
 ![pipeline](figures/00_pipeline.png)
 
+0. **Run it:** `01_data_and_features.ipynb`, then `02_evaluation.ipynb`. The notebooks follow the steps
+   below in order.
 1. **Get data.** Two public datasets, so we didn't need to record anything ourselves:
    - Physical Therapy Exercises: 5 people, 8 exercise classes, sensors on the body.
    - RecoFit (Microsoft Research): 94 people, 63 activity classes, one wrist sensor.
@@ -44,7 +46,7 @@ So the interesting question isn't "can we classify exercises". It's "**how much 
 - **0.125** — random guessing across 8 classes. This is the floor. Any claim must be far above it.
 - **0.643** — our honest result: on a person the model never saw, it names the right exercise about
   **64% of the time**. Roughly five out of eight. That's real signal, not magic.
-- **0.9875** — the same model, same features, if you split the windows randomly instead of by person.
+- **0.988** — the same model, same features, if you split the windows randomly instead of by person.
   It looks near-perfect. It is measuring memorisation.
 
 The 34-point gap between the last two is the finding. It's not a bug we fixed; it's a trap we measured
@@ -54,17 +56,23 @@ and then refused to fall into.
 
 ![per class](figures/05_per_class.png)
 
-On RecoFit (94 people, 63 classes, 1.6% chance), we get **66%** correct on unseen people. But look at
+On RecoFit (94 people, 63 classes, 1.6% chance), we get **67%** correct on unseen people. But look at
 the split:
 
-- **Works:** Jumping Jacks 0.984, Shoulder Press 0.949, Kettlebell Swing 0.90, Overhead Triceps 0.909.
-- **Fails:** Static Stretch 0.101, Rest 0.067, Repetitive Stretching 0.014. These have almost no motion,
-  so there is nothing for the features to grab. (Note "Device on Table" scores 0.943 — the sensor
+- **Works:** Jumping Jacks 0.99, Shoulder Press 0.94, Kettlebell Swing 0.92, Overhead Triceps 0.90.
+- **Fails:** Static Stretch 0.09–0.12, Rest 0.07, Repetitive Stretching 0.03. These have almost no motion,
+  so there is nothing for the features to grab. (Note "Device on Table" scores 0.94 — the sensor
   lying still is trivially recognisable, which is itself evidence the model keys on motion signature.)
 
 That's the honest interpretation: **the model learns motion, not posture.** Any exercise where the
 signal is "holding a position" is basically invisible to it. We can explain *why* it fails, which is
 worth more than pretending it doesn't.
+
+## Where the sensor is worn matters a lot
+
+The Physical Therapy data was recorded with 5 sensors at once, at 5 different places on the body. Our
+headline (0.643) mixes all 5. Training and testing on **one sensor at a time** — which is what a real
+watch or phone would be — gives between 0.59 and 0.84 depending on the position, 0.69 on average.
 
 ## Three things a reviewer will poke at, and the answers
 
@@ -73,19 +81,21 @@ chance. If you let the model answer only when it's confident, accuracy climbs:
 
 ![abstention](figures/04_abstention.png)
 
-Answering only its most confident 20% of windows, it is **90% right**. So the product framing is "a
+Answering only its most confident 21% of windows, it is **90% right**. So the product framing is "a
 classifier that abstains when unsure", not "a classifier that is always right".
 
 **"Does it break if the phone is upside down?"** Yes, and we measured it:
 
 ![orientation](figures/03_orientation.png)
 
-Rotating the sensor costs 23 points (0.64 → 0.41). We can recover most of that by rotating each window
-into a gravity-aligned frame (0.50), and a fully rotation-invariant feature set is perfectly stable at
-0.50 — but invariance costs accuracy, because orientation itself is informative. **We report the
-trade-off rather than claiming a free win.**
+If the model is trained on sensors worn one way and then tested with the sensor rotated, accuracy falls
+from 0.64 to **0.14** — barely above guessing. Training on rotated data gets back to 0.41, aligning each
+window with gravity to 0.50, and a fully rotation-invariant feature set is stable at 0.51 whichever way
+the sensor is worn — but that costs 13 points when it's worn normally, because orientation itself is
+informative. **We report the trade-off rather than claiming a free win.** For a live demo, wear the
+device the same way as the training data.
 
-**"Why longer or shorter windows?"** We swept it: 1 s = 0.586, 2 s = 0.643, 3 s = 0.667. Longer is
+**"Why longer or shorter windows?"** We swept it: 1 s = 0.587, 2 s = 0.643, 3 s = 0.666. Longer is
 better, but the 2→3 s gain is within one fold's noise, so we call it a weak preference.
 
 ![windows](figures/02_window_length.png)

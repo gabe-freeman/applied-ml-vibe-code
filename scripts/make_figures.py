@@ -1,7 +1,7 @@
 """Generate the project's figures from results/*.json.
 
-Every number plotted here is read from a result file written by evaluate.py / ablation_ptx.py /
-scripts/recofit_perclass.py. Nothing is hardcoded, so a figure cannot drift away from the evidence.
+Every number plotted here is read from a result file written by 02_evaluation.ipynb (which also
+runs this script at the end). Nothing is hardcoded, so a figure cannot drift away from the evidence.
 
     python scripts/make_figures.py      ->  docs/figures/*.png
 """
@@ -83,22 +83,20 @@ def fig_windows():
 
 # ------------------------------------------------------------------ 3. orientation
 def fig_orientation():
-    raw_up = load("e3_baseline_no_rotation.json")["acc_mean"]
-    raw_rot = load("e3_random_rotation.json")["acc_mean"]
-    g_up = load("e6_gravity_upright.json")["acc_mean"]
-    g_rot = load("e6_gravity_randomly_rotated.json")["acc_mean"]
-    y_up = load("e6_yawfree_upright.json")["acc_mean"]
-    y_rot = load("e6_yawfree_randomly_rotated.json")["acc_mean"]
+    pre = [("e3_baseline_no_rotation", "e3_train_upright_test_rotated", "e3_random_rotation"),
+           ("e6_gravity_upright", "e6_gravity_train_upright_test_rotated", "e6_gravity_randomly_rotated"),
+           ("e6_yawfree_upright", "e6_yawfree_train_upright_test_rotated", "e6_yawfree_randomly_rotated")]
+    vals = [[load(f + ".json")["acc_mean"] for f in row] for row in pre]
+    up, mixed, both = zip(*vals)
 
     groups = ["Per-axis features\n(as measured)", "Gravity-aligned", "Fully rotation-\ninvariant"]
-    up = [raw_up, g_up, y_up]
-    rot = [raw_rot, g_rot, y_rot]
-
-    x = np.arange(len(groups)); w = 0.36
-    fig, ax = plt.subplots(figsize=(9, 5))
-    b1 = ax.bar(x - w / 2, up, w, label="held normally", color=ACCENT)
-    b2 = ax.bar(x + w / 2, rot, w, label="device rotated", color=WARN)
-    for bars in (b1, b2):
+    x = np.arange(len(groups)); w = 0.27
+    fig, ax = plt.subplots(figsize=(10, 5))
+    b1 = ax.bar(x - w, up, w, label="worn as in training", color=ACCENT)
+    b2 = ax.bar(x, mixed, w, label="trained upright, tested rotated", color=WARN)
+    b3 = ax.bar(x + w, both, w, label="trained and tested rotated", color=MUTED)
+    ax.axhline(0.125, ls="--", color=MUTED, lw=1)
+    for bars in (b1, b2, b3):
         for b in bars:
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.012, f"{b.get_height():.2f}",
                     ha="center", fontsize=12, fontweight="bold", color=INK)
@@ -106,7 +104,7 @@ def fig_orientation():
     ax.set_ylabel("Accuracy on unseen people")
     ax.set_title("Orientation robustness is bought with accuracy")
     ax.legend(frameon=False)
-    ax.set_ylim(0, 0.78)
+    ax.set_ylim(0, 0.8)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "03_orientation.png"), bbox_inches="tight")
     plt.close(fig)
@@ -167,8 +165,8 @@ def fig_pipeline():
 
     steps = [
         ("Sensor\nacc + gyro\n25-50 Hz", ACCENT),
-        (f"Windows\n{honest['n']:,} x 2 s\n1 s hop", ACCENT),
-        (f"Features\n{honest['features']} per window", ACCENT),
+        (f"Windows\n{honest['n_windows']:,} x 2 s\n1 s hop", ACCENT),
+        (f"Features\n{honest['n_features']} per window", ACCENT),
         ("RandomForest\nvs dummy baseline", ACCENT),
         ("Per-window\nprediction", INK),
         ("Decision layer\nvote / abstain", INK),

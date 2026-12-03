@@ -17,212 +17,143 @@ is the project: it is the difference between measuring recognition and measuring
 
 ![pipeline](docs/figures/00_pipeline.png)
 
+## How to run it
+
+```bash
+uv venv --python 3.14 && uv pip install -r requirements.txt
+bash scripts/download_data.sh      # ~1.7 GB; the first dataset needs Kaggle credentials in ~/.kaggle/
+```
+
+Then run the two notebooks in order:
+
+| Notebook | What it does | Time |
+|---|---|---|
+| [`01_data_and_features.ipynb`](01_data_and_features.ipynb) | The datasets, raw signals, 2 s windows, the 80 features, why a random split cheats, the 5 sensor positions, RecoFit loading | ~5 min (first run builds the RecoFit cache) |
+| [`02_evaluation.ipynb`](02_evaluation.ipynb) | Every model and experiment; writes `results/*.json` and rebuilds `docs/figures/` | ~25 min |
+
+All shared code (loading, features, rotation, evaluation, saving) is in [`exrec.py`](exrec.py), so each
+step is written once and both notebooks use the same version.
+
 ## Results at a glance
+
+All numbers come from `02_evaluation.ipynb` and are saved in `results/` (see [`CLAIMS.md`](CLAIMS.md)).
 
 | What | Value | Why it matters |
 |---|---|---|
 | Random guessing (8 classes) | 12.5% | the floor any claim must clear |
-| **Honest accuracy, unseen people** | **64.3% ± 4.3** | about 5 of 8 exercises correct |
+| **Accuracy on unseen people** (PTX, acc+gyro, all 5 sensors pooled) | **64.3% ± 4.3** | about 5 of 8 exercises correct |
 | Same model, leaky random split | 98.8% | what a careless pipeline would report |
-| RecoFit, 94 people, 63 classes | 66.0% (chance 1.6%) | the result holds at 41× chance |
-| Accuracy at 20.8% coverage | 89.7% | it is accurate when allowed to abstain |
+| **One sensor only** (mean of the 5 positions) | **69.2%** (59.0–83.5%) | a real product has one device; placement matters a lot |
+| Trained upright, tested with the device rotated | 14.5% | near chance: the model relies on how the sensor is worn |
+| RecoFit, 94 people, 63 classes (chance 1.6%) | 66.9% ± 3.2 | the result holds at 42× chance |
+| Accuracy when answering only 20.9% of windows | 89.8% | accurate when allowed to abstain |
 
 ![per class](docs/figures/05_per_class.png)
 
 The model learns **motion, not posture**: jumping jacks and shoulder press transfer across people at
-0.90+, while static stretches and rest fall to 0.01–0.10. That is a limitation with a mechanism.
-
-## Why this framing
-
-Sensor-based activity recognition has a trap that is easy to fall into and easy to measure: if you
-split recordings randomly into train and test, overlapping windows from the same session appear in
-both, and the model scores near-perfect while learning nothing about people. We report both numbers.
-The gap between them is the finding.
-
-## Where this came from
-
-This project began as a Magic: The Gathering price predictor and was **abandoned on evidence**: the
-deployed app's own test period showed a 30-day forecast missing by 10.09 percentage points against 10.30
-for predicting no change, with a fair-value median error of 42.4%, and an independent audit found 75% of
-day-to-day prices never move with `corr(trailing 7d, forward 7d) = −0.009`. A negative result we could
-measure was worth more than a positive claim we could not defend. The full account is in
-[`docs/REPORT.md`](docs/REPORT.md).
+0.94+, while static stretches and rest fall to 0.03–0.12. That is a limitation with a mechanism.
 
 ## Data
 
 | Dataset | Subjects | Exercises | Sensor | Rate | Access |
 |---|---|---|---|---|---|
-| Physical Therapy Exercises (Yurtman & Barshan, 2014) | 5 | 8 (+3 execution styles) | 5x XSens MTx units, acc+gyro+mag | 25 Hz | Kaggle `rabieelkharoua/physical-therapy-exercises-dataset` |
-| RecoFit / Exercise Recognition from Wearable Sensors (Microsoft Research, Morris et al., CHI 2014) | 94 | 75 columns (some sparse) | 1 wrist-worn unit, acc+gyro | 50 Hz | GitHub `microsoft/Exercise-Recognition-from-Wearable-Sensors` (LFS, 1.56 GB) |
+| Physical Therapy Exercises ("PTX", Yurtman & Barshan, 2014) | 5 | 8 (each done normally, fast and small) | 5 XSens MTx units at different body positions, acc+gyro+mag | 25 Hz | Kaggle `rabieelkharoua/physical-therapy-exercises-dataset` |
+| RecoFit / Exercise Recognition from Wearable Sensors (Microsoft Research, Morris et al., CHI 2014) | 94 | 63 usable classes (of 73 with data) | 1 wrist-worn unit, acc+gyro | 50 Hz | GitHub `microsoft/Exercise-Recognition-from-Wearable-Sensors` (LFS, 1.56 GB) |
 
-Both are downloaded by `scripts/download_data.sh`. Neither is a Kaggle *competition*; the open-project
-rule forbids a leaderboard entry, not the use of a hosted dataset.
+Neither is a Kaggle *competition*; the open-project rule forbids a leaderboard entry, not the use of a
+hosted dataset.
+
+**The 5 PTX sensor units are at different body positions.** The dataset description doesn't say where,
+but a model identifies which unit a window came from 87% of the time (chance 20%). The main results pool
+all 5 units; section 5 of Notebook 2 also evaluates each unit on its own.
 
 ## Pipeline
 
 ```
-raw acc/gyro  ->  2 s windows (1 s hop)  ->  120 features  ->  sklearn model  ->  per-window label
-features: per-axis mean/std/min/max/ptp/median/jerk/outlier-fraction/zero-crossings,
-          per-sensor magnitude stats, FFT band energies (0-1-2-4-8-16 Hz),
+raw acc/gyro  ->  2 s windows (1 s hop)  ->  80 features  ->  scikit-learn model  ->  label per window
+features: per-axis mean/std/min/max/range/median/mean change/share beyond 1 sd/zero-crossing rate,
+          per-sensor magnitude stats, FFT band energies (0-1-2-4-8-13 Hz; 16 Hz top at 50 Hz),
           dominant frequency, autocorrelation peak + lag (repetition periodicity)
 ```
 
-`prototype_ptx.py` — 5-subject dataset, leave-one-subject-out vs random split.
-`prototype_recofit.py` — 94-subject dataset, same comparison at scale.
+**Evaluation rules** (enforced in `exrec.subject_cv`):
+1. Folds are grouped by person and the code asserts no person is in both train and test.
+2. Scaling sits inside a scikit-learn pipeline, so it is fitted per fold.
+3. Every result is reported next to chance and a "most common class" dummy.
+4. Headline results use only the accelerometer and gyroscope (what a phone or watch has).
 
-## Results so far
+PTX uses **leave-one-subject-out** (5 folds). RecoFit uses **subject-grouped 10-fold** (about 9 unseen
+people per fold).
 
-Physical Therapy dataset (43,770 windows, 8 classes, 120 features):
+## Detailed results (PTX, acc+gyro, random forest, unseen people)
 
-| Split | LogReg | RandomForest |
+**Models**
+
+| Split | Logistic regression | Random forest |
 |---|---|---|
-| Random window split (leaky) | 0.622 | **0.999** |
-| Leave-one-subject-out (honest) | 0.500 | **0.675** |
+| Random window split (leaky) | — | 0.988 |
+| Leave-one-subject-out | 0.419 | **0.643** |
 
-RandomForest LOSO per subject: 0.661, 0.724, 0.620, 0.720, 0.651. Per-class recall 0.54–0.91.
-Chance is 0.125.
+**Window length:** 1 s 0.587 · 2 s 0.643 · 3 s 0.666. The 2 → 3 s gain is about one fold standard
+deviation, so it's a weak preference.
 
-The same features and model score 99.9% under a random split and 67.5% on unseen people — a
-32-point inflation caused by overlapping windows, not by any modelling choice.
+**Channels:** acc+gyro+mag 0.669 · **acc+gyro 0.643** · acc only 0.577. The magnetometer adds 2.6
+points, and consumer devices don't have a usable one indoors, so 0.643 is the number to quote.
 
-**Channel ablation (PTX, LOSO RandomForest) — the headline is the acc+gyro row, not the 0.675:**
+**One sensor at a time:** u1 0.662 · u2 0.729 · u3 0.835 · u4 0.590 · u5 0.644 (mean 0.692). Pooling the
+5 positions doesn't inflate the headline; where the device is worn matters more than anything we tuned.
 
-| Channels | Features | LOSO accuracy |
-|---|---|---|
-| acc + gyr + **mag** (9) | 120 | 0.675 ± 0.040 |
-| **acc + gyr (6)** — what a phone/watch actually has | 80 | **0.642 ± 0.044** |
-| acc only (3) | 40 | 0.573 ± 0.042 |
+**Scaler fitted on all data vs inside each fold** (logistic regression): 0.419 vs 0.419. Checked, no effect.
 
-The magnetometer contributed 3.3 points, and consumer devices do not have a usable one indoors.
-0.642 is the number to quote.
+**Orientation** (one random 3-D rotation per window):
 
-**Temporal smoothing (PTX acc+gyro, majority vote over k consecutive windows):**
+| Features | Worn as in training | Trained upright, tested rotated | Trained and tested rotated |
+|---|---|---|---|
+| Per-axis (80) | **0.643** | **0.145** | 0.410 |
+| Magnitude only (26) | 0.390 | 0.390 | 0.390 |
+| Gravity-aligned (80) | 0.594 | 0.425 | 0.501 |
+| Gravity-aligned, yaw collapsed (62, fully invariant) | 0.509 | 0.509 | 0.509 |
 
-| k | 1 (none) | 3 | 5 | 9 |
-|---|---|---|---|---|
-| Accuracy | 0.644 | 0.652 | 0.660 | 0.664 |
+![orientation](docs/figures/03_orientation.png)
 
-Only +2.0 points at k=9, because the errors are *systematic* (whole classes are confused, e.g. e7↔e6),
-not random frame-level noise. Majority voting cannot fix a class-level bias — a segment-level model
-is the real fix.
+A model trained on neatly worn sensors falls to **near chance** when the device is rotated. Training on
+rotated data or aligning to gravity recovers part of it; fully invariant features are stable but cost
+13 points when the device is worn normally. **Invariance is bought with accuracy**, because on a
+body-worn sensor the orientation itself carries signal. For a demo: wear the device the same way as the
+training data, or train on data recorded the way the demo will be used.
 
+**Decision level:** per window 0.644 · majority of 9 windows 0.664 · one decision per recording 0.691.
+Voting helps little because the errors are systematic (whole exercises confused), not random.
 
-RecoFit (94 subjects): see the table below.
-
-## 5. RecoFit — same experiment at 94 subjects
-
-28,786 windows, 63 activity classes (of 73 columns with >= 6 subjects each), 80 features, 94 subjects.
-
-| Split | LogReg | RandomForest |
-|---|---|---|
-| Random window split | 0.741 ± 0.005 | **0.858 ± 0.005** |
-| Leave-one-subject-out | 0.650 ± 0.036 | **0.660 ± 0.029** |
-
-Macro F1 (LOSO) 0.615 / 0.617. Chance is 1/63 = 1.6%, so the honest score is roughly 41x chance.
-
-**Second finding: what the model can and cannot learn.** Recall on dynamic classes is near-perfect
-while static classes collapse:
-
-| Works | Recall | | Fails | Recall |
-|---|---|---|---|---|
-| Jumping Jacks | 0.98 | | Repetitive Stretching | 0.03 |
-| Shoulder Press (dumbbell) | 0.95 | | Static Stretch (own pace) | 0.07 |
-| Device on Table | 0.94 | | Rest | 0.09 |
-| Overhead Triceps Extension | 0.92 | | Static stretch | 0.12 |
-| Kettlebell Swing | 0.90 | | Tap Right Device | 0.18 |
-
-Interpretation: the features capture periodic motion and energy, so exercises with a distinctive
-movement signature transfer across subjects, while posture-only classes ("static stretch", "rest")
-have no motion signature to transfer and default to a majority class. This is a limitation with a
-mechanism, not a shrug, and it tells us exactly what a next iteration would need (orientation and
-gravity-relative features, longer windows).
-
-
-## 6. Guardrailed evaluations (acc+gyro only, leave-one-subject-out)
-
-All numbers below come from `evaluate.py` and are written to `results/*.json` with their config.
-Every row was run with a dummy baseline of 0.125 and chance of 0.125.
-
-**E2 — window length (this is the "fixed 2 s window" critique, tested):**
-
-| Window / hop | Windows | LOSO accuracy |
-|---|---|---|
-| 1.0 s / 0.5 s | 91,465 | 0.586 ± 0.040 |
-| 2.0 s / 1.0 s | 43,770 | 0.643 ± 0.043 |
-| 3.0 s / 1.5 s | 29,445 | **0.667 ± 0.046** |
-
-Longer is better here, and 1 s is clearly worse. The 2 s → 3 s gain (2.4 pts) is inside one fold
-standard deviation, so treat it as a weak preference, not a result.
-
-**E3 — orientation robustness (the "phone upside-down" critique, tested):**
-
-| Feature set | Upright | Random 3-D rotation |
-|---|---|---|
-| Per-axis + magnitude (80 feats) | 0.643 | **0.411** |
-| Magnitude-only, rotation-invariant (26 feats) | 0.390 | 0.390 |
-
-The model is **strongly orientation-dependent**: rotating every test window costs 23 points. A fully
-rotation-invariant feature set is stable but much weaker (0.390), because on body-mounted sensors the
-absolute orientation *is* signal. The correct fix is not magnitude-only features but **gravity
-alignment** — rotate each window into the gravity frame so yaw becomes irrelevant while the vertical
-component survives. That is the next engineering step, not a claim we have made yet.
-
-**E4 — frame vs segment decisions:**
-
-| Decision level | Accuracy |
-|---|---|
-| Per 2 s window | 0.645 |
-| Majority vote over 9 windows | 0.665 |
-| One decision per 4-minute session | **0.690** |
-
-**E5 — reject option (coverage vs accuracy):**
+**Abstaining when unsure:**
 
 | Confidence threshold | 0.5 | 0.6 | 0.7 | 0.8 |
 |---|---|---|---|---|
-| Windows answered | 68.5% | 50.7% | 34.6% | 20.8% |
-| Accuracy on those | 73.6% | 79.2% | 84.7% | **89.7%** |
+| Windows answered | 68.7% | 50.8% | 34.7% | 20.9% |
+| Accuracy on those | 73.5% | 79.2% | 84.6% | **89.8%** |
 
-This is the honest answer to "is it usable": not at frame level for every window, but yes as a
-high-precision classifier that abstains when unsure.
+**RecoFit (94 people, 63 classes):** random forest 0.669 ± 0.032 (macro F1 0.627), logistic regression
+0.651, leaky random split 0.868. Best classes: Jumping Jacks 0.99, Shoulder Press 0.94, Kettlebell
+Swing 0.92. Worst: Repetitive Stretching 0.03, Rest 0.07, Static Stretch 0.09–0.12.
 
-**E6 — gravity alignment (the attempted fix for E3):**
+## Where this came from
 
-| Feature set | Upright | Random 3-D rotation | Feats |
-|---|---|---|---|
-| Per-axis, raw (E3 baseline) | 0.643 | 0.411 | 80 |
-| Gravity-aligned (tilt-invariant, yaw free) | 0.596 | 0.500 | 80 |
-| Gravity-aligned + yaw collapsed (fully invariant) | **0.505** | **0.505** | 62 |
+This project began as a Magic: The Gathering card price predictor. On its last-12-months test, the 30-day
+price forecast missed by 10.09 percentage points against 10.30 for predicting no change; retrained monthly
+it reached 9.84 and beat "no change" in all 12 months, and its most confident calls were often right. But
+the edge over "no change" was small and most card prices barely move, so we switched to a problem where a
+model has more to learn. The full account is in [`docs/REPORT.md`](docs/REPORT.md).
 
-Gravity alignment recovers 9 points under rotation (0.411 → 0.500), and full yaw collapse is perfectly
-stable at 0.505 — but both cost accuracy when the device is held normally (0.643 → 0.596 → 0.505).
-**Invariance is bought with accuracy**, because on a body-worn sensor the orientation itself carries
-signal. The right reading: a fixed-placement design (a watch, worn the same way) legitimately justifies
-the 0.643 model, and the 0.505 figure is what an orientation-agnostic design would deliver. Both are
-measured; neither is a guess.
+## Repository layout
 
-
-**Leak demo, labelled as such:** random window split 0.9875 vs subject-grouped 0.644 — a **34-point**
-inflation. `results/leak_demo_random_split.json` carries `"labelled": "LEAKY ... not a generalisation
-estimate"` so it cannot be quoted as a score by accident.
-
-## Docs
-
-- `docs/EXPLAINER.md` — **start here.** Plain-language walkthrough: what the project asks, what the
-  numbers mean, what the model can and cannot do, and a glossary for the talk.
-- `docs/REPORT.md` — one-page project report (problem, design, results, limitations).
-- `docs/AI_USAGE.md` — one-page AI usage summary, including five AI outputs we corrected with evidence
-  and two we rejected.
-- `docs/WATCH_PROTOCOL.md` — the Apple Watch recording protocol for the transfer test.
-- `CLAIMS.md` — every number on a slide mapped to the JSON that produced it, plus the claims we are
-  explicitly **not** making.
-- `SLIDES.md` — presentation outline and Q&A backup.
-- `PROTOTYPE.md` — the running process log from the night the project was pivoted.
-
-## Run
-
-```bash
-uv venv --python 3.14 && uv pip install -r requirements.txt
-bash scripts/download_data.sh          # ~1.7 GB
-.venv/bin/python prototype_ptx.py
-.venv/bin/python prototype_recofit.py  # loads 1.56 GB MAT, caches features to data/
+```
+01_data_and_features.ipynb   data, windows, features, leak mechanism, sensor positions
+02_evaluation.ipynb          every experiment; writes results/*.json and docs/figures/
+exrec.py                     shared code used by both notebooks
+scripts/download_data.sh     downloads both datasets into data/ (git-ignored)
+scripts/make_figures.py      figures from results/*.json (run by notebook 2)
+results/                     one JSON file per reported result, with its config
+CLAIMS.md                    every reported number -> the file that produced it
+docs/                        explainer, report, AI usage, watch protocol, slides
+PROTOTYPE.md                 the original process log (historical; numbers there predate the notebooks)
 ```

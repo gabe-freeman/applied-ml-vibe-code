@@ -1,0 +1,60 @@
+{
+ "random_forest": {
+  "evaluation": "subject-grouped 10-fold",
+  "model": "rf",
+  "n_windows": 28786,
+  "n_features": 80,
+  "n_subjects": 94,
+  "n_classes": 63,
+  "acc_mean": 0.6686,
+  "acc_std": 0.0315,
+  "macro_f1": 0.6269,
+  "per_fold": [
+   0.6181,
+   0.6276,
+   0.6905,
+   0.6612,
+   0.7028,
+   0.711,
+   0.6406,
+   0.702,
+   0.6778,
+   0.6544
+  ],
+  "dummy_acc": 0.0486,
+  "chance": 0.0159
+ },
+ "logistic_regression": {
+  "evaluation": "subject-grouped 10-fold",
+  "model": "lr",
+  "n_windows": 28786,
+  "n_features": 80,
+  "n_subjects": 94,
+  "n_classes": 63,
+  "acc_mean": 0.6506,
+  "acc_std": 0.0355,
+  "macro_f1": 0.6167,
+  "per_fold": [
+   0.5975,
+   0.5943,
+   0.6627,
+   0.6312,
+   0.6823,
+   0.6919,
+   0.6406,
+   0.6891,
+   0.6873,
+   0.6289
+  ],
+  "dummy_acc": 0.0486,
+  "chance": 0.0159
+ },
+ "leaky_random_split": {
+  "labelled": "LEAKY random-window split (not a generalisation estimate)",
+  "model": "rf",
+  "acc_mean": 0.868,
+  "acc_std": 0.0046
+ },
+ "source": "02_evaluation.ipynb",
+ "seed": 42
+}

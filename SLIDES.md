@@ -47,11 +47,11 @@ Rule for the build: one idea per slide, one chart per slide, no slide read aloud
 - Whatever failed, named, with the number. Every project has one; saying it buys credibility.
 
 ## 7. The pivot (60 s) — strong slide, don't rush it
-- Original open project: Magic card price prediction. **We scrapped it**, and here is why, measured:
-  forecast miss **10.09 pts vs 10.30 for predicting no change** (a 2% edge); fair value median error
-  **42.4%**, only 30.7% within ±25%; independent audit: **75% of day-to-day prices never change**,
-  `corr(trailing 7d, forward 7d) = −0.009`, momentum 0.9% *worse* than persistence.
-- Teaching point: a negative result that is measured is worth more than a positive one that isn't.
+- Original open project: Magic card price prediction. Measured on its last 12 months: forecast miss
+  **10.09 pts vs 10.30 for predicting no change**; **9.84** retrained monthly, beating "no change" in
+  12/12 months; fair value median error **42.4%**. A real but small edge, because most card prices barely
+  move — so we chose a problem where a model has more to learn.
+- Teaching point: measure the edge over the naive baseline before deciding what a project is worth.
 
 ## 8. Exercise recognition — question and data (45 s)
 - Can a classical pipeline recognise which exercise someone is doing from inertial sensors, and does
@@ -61,46 +61,49 @@ Rule for the build: one idea per slide, one chart per slide, no slide read aloud
 
 ## 9. The leak, measured (60 s) — the centrepiece
 - Same features, same RandomForest, one decision different:
-  **random window split 0.9875 vs leave-one-subject-out 0.643** — a **34-point** inflation.
+  **random window split 0.988 vs leave-one-subject-out 0.643** — a **34-point** inflation.
 - Cause: 2 s windows with a 1 s hop share half their samples with neighbours.
 - Visual: two bars, 0.99 vs 0.64, chance line at 0.125.
 
 ## 10. What actually generalises (60 s)
 - 0.643 ± 0.043 across 8 classes on unseen people (chance 0.125).
-- RecoFit at 94 subjects: 0.660 across **63** classes (chance 0.016).
-- Mechanism, not just a number: dynamic classes transfer (Jumping Jacks 0.98, Shoulder Press 0.95),
-  static classes collapse (Static Stretch 0.12, Rest 0.09). **The model learns motion, not posture.**
+- One sensor at a time (a real single wearable): 0.59–0.84 depending on body position, 0.69 on average.
+- RecoFit at 94 subjects: 0.669 across **63** classes (chance 0.016).
+- Mechanism, not just a number: dynamic classes transfer (Jumping Jacks 0.99, Shoulder Press 0.94),
+  static classes collapse (Static Stretch 0.09–0.12, Rest 0.07). **The model learns motion, not posture.**
 
 ## 11. Guardrails and robustness (75 s)
-- Channel honesty: magnetometer contributed 3.3 points; consumer devices lack it, so the headline
-  excludes it (0.675 → 0.643).
+- Channel honesty: magnetometer contributed 2.6 points; consumer devices lack it, so the headline
+  excludes it (0.669 → 0.643).
 - Scaler fitted globally vs in-fold: 0.419 vs 0.419 — the classic leak, checked, zero effect.
-- Orientation: rotating test windows costs 23 points (0.643 → 0.411); gravity alignment recovers it
-  to 0.500; full invariance 0.505 and perfectly stable. **Invariance is bought with accuracy.**
-- Product framing: at 20.8% coverage accuracy is 89.7%; one decision per session is 0.690.
+- Orientation: trained as worn, tested rotated → **0.145**, near chance. Training on rotated data 0.410;
+  gravity alignment 0.501; full invariance 0.509 and perfectly stable. **Invariance is bought with accuracy.**
+- Product framing: at 20.9% coverage accuracy is 89.8%; one decision per recording is 0.691.
 
 ## 12. AI usage and rules of thumb (60 s) — required by the course
 - Planner/implementer/verifier split: one agent planned, a second implemented, the orchestrator
-  verified independently and re-ran every claim.
+  verified independently and re-ran every claim. A final review pass moved everything into two
+  notebooks and caught that the rotation test had rotated the training data too (0.411 → 0.145 once
+  measured as described).
 - Two concrete corrections to AI output, with numbers: the orchestrator caught a wrong group-homogeneity
-  figure (86.8% claimed vs 71.8% measured) and caught the magnetometer dependence (0.675 vs 0.643).
+  figure (86.8% claimed vs 71.8% measured) and caught the magnetometer dependence (0.669 vs 0.643).
 - Rules of thumb: front-load context; make the agent show a plan first; verify every number against
   the file that produced it; keep the model on the shortest possible leash.
 
 ## 13. Takeaways + close (45 s)
 - A model that scores brilliantly can be measuring nothing (0.99 → 0.64).
 - A negative result with numbers beats a positive claim without them (the MTG pivot).
-- What we'd do next: Apple Watch recording, gravity-aligned features, repetition counting.
+- What we'd do next: Apple Watch recording, training on data worn the way the demo is used, repetition counting.
 
 ---
 
 ## Backup slides for Q&A
 
-- **"Isn't 0.64 bad?"** Frame-level, 8 classes, unseen people; per-session 0.690; 89.7% at 20.8%
+- **"Isn't 0.64 bad?"** Frame-level, 8 classes, unseen people; per-recording 0.691; 89.8% at 20.9%
   coverage. Chance is 0.125.
 - **"Why not deep learning?"** Course scope; and the gap is data/placement, not architecture — the
   static-class failure is a feature problem (no motion signature), not a capacity problem.
-- **"Mag netometer?"** Excluded from the headline precisely because devices lack it indoors; the 0.675
+- **"Mag netometer?"** Excluded from the headline precisely because devices lack it indoors; the 0.669
   number is reported only as an ablation.
 - **"Different bodies?"** RecoFit's 94 subjects is our body-variability evidence; we have not tested
   Gabe's and Garrett's watches yet, and we say so.
