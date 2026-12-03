@@ -68,17 +68,17 @@ Rule for the build: one idea per slide, one chart per slide, no slide read aloud
 ## 10. What actually generalises (60 s)
 - 0.643 ± 0.043 across 8 classes on unseen people (chance 0.125).
 - One sensor at a time (a real single wearable): 0.59–0.84 depending on body position, 0.69 on average.
-- RecoFit at 94 subjects: 0.669 across **63** classes (chance 0.016).
+- RecoFit at 94 subjects: 0.663 across **63** classes (chance 0.016).
 - Mechanism, not just a number: dynamic classes transfer (Jumping Jacks 0.99, Shoulder Press 0.94),
   static classes collapse (Static Stretch 0.09–0.12, Rest 0.07). **The model learns motion, not posture.**
 
 ## 11. Guardrails and robustness (75 s)
 - Channel honesty: magnetometer contributed 2.6 points; consumer devices lack it, so the headline
-  excludes it (0.669 → 0.643).
+  excludes it (0.663 → 0.643).
 - Scaler fitted globally vs in-fold: 0.419 vs 0.419 — the classic leak, checked, zero effect.
 - Orientation: trained as worn, tested rotated → **0.145**, near chance. Training on rotated data 0.410;
   gravity alignment 0.501; full invariance 0.509 and perfectly stable. **Invariance is bought with accuracy.**
-- Product framing: at 20.9% coverage accuracy is 89.8%; one decision per recording is 0.691.
+- Product framing: at 20.8% coverage accuracy is 89.7%; one decision per recording is 0.691.
 
 ## 12. AI usage and rules of thumb (60 s) — required by the course
 - Planner/implementer/verifier split: one agent planned, a second implemented, the orchestrator
@@ -86,7 +86,7 @@ Rule for the build: one idea per slide, one chart per slide, no slide read aloud
   notebooks and caught that the rotation test had rotated the training data too (0.411 → 0.145 once
   measured as described).
 - Two concrete corrections to AI output, with numbers: the orchestrator caught a wrong group-homogeneity
-  figure (86.8% claimed vs 71.8% measured) and caught the magnetometer dependence (0.669 vs 0.643).
+  figure (86.8% claimed vs 71.8% measured) and caught the magnetometer dependence (0.663 vs 0.643).
 - Rules of thumb: front-load context; make the agent show a plan first; verify every number against
   the file that produced it; keep the model on the shortest possible leash.
 
@@ -99,11 +99,11 @@ Rule for the build: one idea per slide, one chart per slide, no slide read aloud
 
 ## Backup slides for Q&A
 
-- **"Isn't 0.64 bad?"** Frame-level, 8 classes, unseen people; per-recording 0.691; 89.8% at 20.9%
+- **"Isn't 0.64 bad?"** Frame-level, 8 classes, unseen people; per-recording 0.691; 89.7% at 20.8%
   coverage. Chance is 0.125.
 - **"Why not deep learning?"** Course scope; and the gap is data/placement, not architecture — the
   static-class failure is a feature problem (no motion signature), not a capacity problem.
-- **"Mag netometer?"** Excluded from the headline precisely because devices lack it indoors; the 0.669
+- **"Mag netometer?"** Excluded from the headline precisely because devices lack it indoors; the 0.663
   number is reported only as an ablation.
 - **"Different bodies?"** RecoFit's 94 subjects is our body-variability evidence; we have not tested
   Gabe's and Garrett's watches yet, and we say so.

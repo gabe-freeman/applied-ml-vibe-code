@@ -1,8 +1,8 @@
 {
  "labelled": "LEAKY random-window split (not a generalisation estimate)",
  "model": "rf",
- "acc_mean": 0.9876,
- "acc_std": 0.0011,
+ "acc_mean": 0.9875,
+ "acc_std": 0.001,
  "source": "02_evaluation.ipynb",
  "seed": 42
 }

@@ -12,8 +12,8 @@ Chance = 0.125, dummy baseline = 0.125.
 | Random-split inflation (labelled leaky) | 0.988 | `results/leak_demo_random_split.json` |
 | Accuracy on unseen people, 2 s windows | **0.643 ± 0.043** | `results/e2_window_2s.json` |
 | Logistic regression, same setup | 0.419 ± 0.013 | `results/e1_logreg_2s.json` |
-| Window 1 s / 3 s | 0.587 / 0.666 | `results/e2_window_1s.json`, `results/e2_window_3s.json` |
-| With magnetometer / acc only | 0.669 / 0.577 | `results/channels.json` |
+| Window 1 s / 3 s | 0.586 / 0.667 | `results/e2_window_1s.json`, `results/e2_window_3s.json` |
+| With magnetometer / acc only | 0.670 / 0.577 | `results/channels.json` |
 | One sensor unit only: mean, range | 0.692, 0.590–0.835 | `results/e7_per_unit.json` |
 | Placement-clean unit only (u5 = chest in both configurations) | 0.644 | `results/e7_per_unit.json` |
 | PTX unit body placements | documented in paper Fig. 4 (two configurations) | `README.md`, section Data |
@@ -25,9 +25,9 @@ Chance = 0.125, dummy baseline = 0.125.
 | Fully rotation-invariant (any rotation) | 0.509 | `results/e6_yawfree_*.json` |
 | Majority vote over 9 windows | 0.664 | `results/e4_segment_level.json` |
 | One decision per recording | 0.691 | `results/e4_segment_level.json` |
-| 89.8% accuracy at 20.9% coverage | 0.898 / 0.209 | `results/e5_reject_curve.json` |
-| 73.5% accuracy at 68.7% coverage | 0.735 / 0.687 | `results/e5_reject_curve.json` |
-| RecoFit, 94 subjects, 63 classes, subject-grouped 10-fold | 0.669 ± 0.032 | `results/recofit.json` |
+| 89.7% accuracy at 20.8% coverage | 0.897 / 0.208 | `results/e5_reject_curve.json` |
+| 73.6% accuracy at 68.5% coverage | 0.736 / 0.685 | `results/e5_reject_curve.json` |
+| RecoFit, 94 subjects, 63 classes, subject-grouped 10-fold | 0.663 ± 0.032 | `results/recofit.json` |
 | RecoFit logistic regression / leaky random split | 0.651 / 0.868 | `results/recofit.json` |
 | RecoFit per-class recall | e.g. Jumping Jacks 0.99, Rest 0.07 | `results/recofit_perclass.json` |
 | RecoFit chance | 0.016 | 1/63 |

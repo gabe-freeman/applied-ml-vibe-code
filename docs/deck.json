@@ -238,7 +238,7 @@
           "width": 8.4
         }
       ],
-      "notes": "Answer only the most confident 20.9% of windows and accuracy is 89.8%. Product framing: a classifier that declines to answer, not one that is always right."
+      "notes": "Answer only the most confident 20.8% of windows and accuracy is 89.7%. Product framing: a classifier that declines to answer, not one that is always right."
     },
     {
       "layout": "title_content",

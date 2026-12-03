@@ -43,14 +43,14 @@ on RecoFit. The random-window split appears once, on purpose, labelled as leaky.
 | PTX, random window split (**leaky**) | 0.988 |
 | PTX, unseen people, all 5 sensors pooled | **0.643 ± 0.043** |
 | PTX, one sensor only (mean of 5 positions; range) | **0.692** (0.590–0.835) |
-| RecoFit (94 subjects, 63 classes, chance 1.6%), unseen people | **0.669 ± 0.032** |
-| Window 1 s / 2 s / 3 s | 0.587 / 0.643 / 0.666 |
+| RecoFit (94 subjects, 63 classes, chance 1.6%), unseen people | **0.663 ± 0.032** |
+| Window 1 s / 2 s / 3 s | 0.586 / 0.643 / 0.667 |
 
 **The central finding is the gap:** the same features and model score 0.988 under a random split and
 0.643 on unseen people — a 34-point inflation from overlapping windows alone.
 
 Sub-analyses, all measured:
-- **Sensors:** a magnetometer adds 2.6 points (0.643 → 0.669); consumer devices lack a usable one
+- **Sensors:** a magnetometer adds 2.6 points (0.643 → 0.663); consumer devices lack a usable one
   indoors, so it is excluded from the headline. Accelerometer alone: 0.577.
 - **Sensor position:** the 5 PTX units are at distinct positions (identifiable 87% of the time). One-unit
   models score 0.59–0.84, so *where* the device is worn matters more than anything we tuned.
@@ -60,7 +60,7 @@ Sub-analyses, all measured:
   windows are randomly rotated. Training on rotated data gives 0.410, gravity alignment 0.501, and fully
   rotation-invariant features a stable 0.509 — at a 13-point cost when the device is worn normally.
 - **Decision level:** per window 0.644, majority over 9 windows 0.664, one decision per recording 0.691.
-- **Abstention:** at a 0.8 confidence threshold the model answers 20.9% of windows at 89.8% accuracy.
+- **Abstention:** at a 0.8 confidence threshold the model answers 20.8% of windows at 89.7% accuracy.
 
 **Mechanism, not just numbers:** dynamic classes transfer well (Jumping Jacks 0.99 recall, Shoulder
 Press 0.94, Kettlebell Swing 0.92) while posture-only classes collapse (Static Stretch 0.09–0.12, Rest

@@ -45,8 +45,8 @@ All numbers come from `02_evaluation.ipynb` and are saved in `results/` (see [`C
 | Same model, leaky random split | 98.8% | what a careless pipeline would report |
 | **One sensor only** (mean of the 5 positions) | **69.2%** (59.0–83.5%) | a real product has one device; placement matters a lot |
 | Trained upright, tested with the device rotated | 14.5% | near chance: the model relies on how the sensor is worn |
-| RecoFit, 94 people, 63 classes (chance 1.6%) | 66.9% ± 3.2 | the result holds at 42× chance |
-| Accuracy when answering only 20.9% of windows | 89.8% | accurate when allowed to abstain |
+| RecoFit, 94 people, 63 classes (chance 1.6%) | 66.3% ± 3.2 | the result holds at 42× chance |
+| Accuracy when answering only 20.8% of windows | 89.7% | accurate when allowed to abstain |
 
 ![per class](docs/figures/05_per_class.png)
 
@@ -112,10 +112,10 @@ people per fold).
 | Random window split (leaky) | — | 0.988 |
 | Leave-one-subject-out | 0.419 | **0.643** |
 
-**Window length:** 1 s 0.587 · 2 s 0.643 · 3 s 0.666. The 2 → 3 s gain is about one fold standard
+**Window length:** 1 s 0.586 · 2 s 0.643 · 3 s 0.667. The 2 → 3 s gain is about one fold standard
 deviation, so it's a weak preference.
 
-**Channels:** acc+gyro+mag 0.669 · **acc+gyro 0.643** · acc only 0.577. The magnetometer adds 2.6
+**Channels:** acc+gyro+mag 0.670 · **acc+gyro 0.643** · acc only 0.577. The magnetometer adds 2.7
 points, and consumer devices don't have a usable one indoors, so 0.643 is the number to quote.
 
 **One sensor at a time:** u1 0.662 · u2 0.729 · u3 0.835 · u4 0.590 · u5 0.644 (mean 0.692). Pooling the
@@ -151,10 +151,10 @@ Voting helps little because the errors are systematic (whole exercises confused)
 
 | Confidence threshold | 0.5 | 0.6 | 0.7 | 0.8 |
 |---|---|---|---|---|
-| Windows answered | 68.7% | 50.8% | 34.7% | 20.9% |
-| Accuracy on those | 73.5% | 79.2% | 84.6% | **89.8%** |
+| Windows answered | 68.5% | 50.8% | 34.7% | 20.8% |
+| Accuracy on those | 73.6% | 79.2% | 84.6% | **89.7%** |
 
-**RecoFit (94 people, 63 classes):** random forest 0.669 ± 0.032 (macro F1 0.627), logistic regression
+**RecoFit (94 people, 63 classes):** random forest 0.663 ± 0.032 (macro F1 0.627), logistic regression
 0.651, leaky random split 0.868. Best classes: Jumping Jacks 0.99, Shoulder Press 0.94, Kettlebell
 Swing 0.92. Worst: Repetitive Stretching 0.03, Rest 0.07, Static Stretch 0.09–0.12.
 

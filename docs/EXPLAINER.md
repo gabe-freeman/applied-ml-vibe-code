@@ -117,7 +117,7 @@ the sensor is worn — but that costs 13 points when it's worn normally, because
 informative. **We report the trade-off rather than claiming a free win.** For a live demo, wear the
 device the same way as the training data.
 
-**"Why longer or shorter windows?"** We swept it: 1 s = 0.587, 2 s = 0.643, 3 s = 0.666. Longer is
+**"Why longer or shorter windows?"** We swept it: 1 s = 0.586, 2 s = 0.643, 3 s = 0.667. Longer is
 better, but the 2→3 s gain is within one fold's noise, so we call it a weak preference.
 
 ![windows](figures/02_window_length.png)

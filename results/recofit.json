@@ -6,20 +6,20 @@
   "n_features": 80,
   "n_subjects": 94,
   "n_classes": 63,
-  "acc_mean": 0.6686,
-  "acc_std": 0.0315,
-  "macro_f1": 0.6269,
+  "acc_mean": 0.6634,
+  "acc_std": 0.0269,
+  "macro_f1": 0.6201,
   "per_fold": [
-   0.6181,
-   0.6276,
-   0.6905,
-   0.6612,
-   0.7028,
-   0.711,
-   0.6406,
-   0.702,
-   0.6778,
-   0.6544
+   0.6069,
+   0.662,
+   0.682,
+   0.6475,
+   0.654,
+   0.7092,
+   0.659,
+   0.6919,
+   0.6748,
+   0.6469
   ],
   "dummy_acc": 0.0486,
   "chance": 0.0159
@@ -31,20 +31,20 @@
   "n_features": 80,
   "n_subjects": 94,
   "n_classes": 63,
-  "acc_mean": 0.6506,
-  "acc_std": 0.0355,
-  "macro_f1": 0.6167,
+  "acc_mean": 0.6499,
+  "acc_std": 0.0359,
+  "macro_f1": 0.6148,
   "per_fold": [
-   0.5975,
-   0.5943,
-   0.6627,
-   0.6312,
-   0.6823,
-   0.6919,
-   0.6406,
-   0.6891,
-   0.6873,
-   0.6289
+   0.5766,
+   0.6206,
+   0.663,
+   0.6517,
+   0.6496,
+   0.706,
+   0.6481,
+   0.6943,
+   0.6701,
+   0.619
   ],
   "dummy_acc": 0.0486,
   "chance": 0.0159
@@ -52,8 +52,8 @@
  "leaky_random_split": {
   "labelled": "LEAKY random-window split (not a generalisation estimate)",
   "model": "rf",
-  "acc_mean": 0.868,
-  "acc_std": 0.0046
+  "acc_mean": 0.8675,
+  "acc_std": 0.0041
  },
  "source": "02_evaluation.ipynb",
  "seed": 42
