@@ -1,7 +1,7 @@
 # Exercise recognition from wearable inertial sensors — project report
 
 **CS 4320 Applied Machine Learning, Fall 2026 — Gabe Freeman & Garrett**
-**Code:** `~/workspace/exercise-recognition/` (public repo: _fill in URL before submission_)
+**Code:** https://github.com/gabe-freeman/applied-ml-vibe-code (private repo — access on request)
 
 ## Problem and motivation
 
