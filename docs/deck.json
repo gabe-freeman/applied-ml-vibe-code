@@ -161,6 +161,34 @@
       "notes": "Keep this short. The interesting half is the next slide."
     },
     {
+      "layout": "title_content",
+      "title": "Where the sensors sat",
+      "bullets": [
+        {
+          "size": 16,
+          "text": "PTX defines two configurations: same unit number is a different body part in each (paper Fig. 4)."
+        },
+        {
+          "size": 16,
+          "text": "No wrist sensor — the closest is the forearm, so PTX cannot prove watch performance."
+        },
+        {
+          "size": 16,
+          "text": "Chest (u5) is identical in both configurations: 0.644 vs 0.643 pooled."
+        },
+        {
+          "level": 1,
+          "size": 14,
+          "text": "Pooling doesn't flatter us, and the movement signal is real."
+        },
+        {
+          "size": 16,
+          "text": "Units 1–4 change location between configs, so their per-unit scores are confounded."
+        }
+      ],
+      "notes": "The question a sharp grader asks: where was the sensor? Two configurations, no wrist. u3's 0.835 is inflated by the location cue, not evidence that the thigh is the best sensor; u5 (chest in both) is the only placement-clean number at 0.644. For a watch: RecoFit is the honest proxy, and our own recordings are the only real test."
+    },
+    {
       "layout": "title_only",
       "title": "One split decision",
       "images": [

@@ -63,9 +63,27 @@ The model learns **motion, not posture**: jumping jacks and shoulder press trans
 Neither is a Kaggle *competition*; the open-project rule forbids a leaderboard entry, not the use of a
 hosted dataset.
 
-**The 5 PTX sensor units are at different body positions.** The dataset description doesn't say where,
-but a model identifies which unit a window came from 87% of the time (chance 20%). The main results pool
-all 5 units; section 5 of Notebook 2 also evaluates each unit on its own.
+**The 5 PTX sensor units are at different body positions.** The dataset *description* does not list
+them, but the paper's Figure 4 does, and it defines **two configurations** (Yurtman & Barshan,
+*Comput. Methods Programs Biomed.* 117(2):189–207, 2014; PDF at
+`ee.bilkent.edu.tr/~billur/publ_list/cmpb14.pdf`):
+
+| Unit | (a) leg exercises | (b) arm exercises |
+|---|---|---|
+| 1 | right shin / ankle | hip / thigh |
+| 2 | left shin / ankle | forearm |
+| 3 | left thigh | upper arm |
+| 4 | right thigh | shoulder |
+| 5 | **chest** | **chest** |
+
+Independently, a model can tell which unit a window came from 87% of the time (chance 20%), confirming
+the five positions are physically distinct.
+
+**This matters for reading the per-unit results.** Units 1–4 change body part between the two
+configurations, so for those units "which exercise" is confounded with "which location": a model can
+partly answer by noticing where it is, not what is moving. That inflates their scores. **Unit 5 is the
+only placement-clean one** — the chest is the chest in both configurations — and it scores 0.644 against
+0.643 pooled, so pooling does not inflate the headline and the movement signal is real.
 
 ## Pipeline
 
@@ -101,7 +119,11 @@ deviation, so it's a weak preference.
 points, and consumer devices don't have a usable one indoors, so 0.643 is the number to quote.
 
 **One sensor at a time:** u1 0.662 · u2 0.729 · u3 0.835 · u4 0.590 · u5 0.644 (mean 0.692). Pooling the
-5 positions doesn't inflate the headline; where the device is worn matters more than anything we tuned.
+5 positions doesn't inflate the headline. **But read these with the placement table above:** units 1–4
+sit on a *different body part* in the leg configuration than in the arm configuration, so their scores
+are partly explained by the model recognising the location rather than the movement. u3's 0.835 is not
+evidence that the thigh is the best sensor. **Unit 5 (chest in both configurations, 0.644) is the only
+placement-clean number here.**
 
 **Scaler fitted on all data vs inside each fold** (logistic regression): 0.419 vs 0.419. Checked, no effect.
 

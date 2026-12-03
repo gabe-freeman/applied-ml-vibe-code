@@ -70,9 +70,31 @@ worth more than pretending it doesn't.
 
 ## Where the sensor is worn matters a lot
 
-The Physical Therapy data was recorded with 5 sensors at once, at 5 different places on the body. Our
-headline (0.643) mixes all 5. Training and testing on **one sensor at a time** — which is what a real
-watch or phone would be — gives between 0.59 and 0.84 depending on the position, 0.69 on average.
+The Physical Therapy data was recorded with 5 sensors at once, at 5 different places on the body, and
+the paper documents the layout (Figure 4) — the dataset *description* does not, which is why this is
+easy to miss:
+
+| Unit | Leg exercises | Arm exercises |
+|---|---|---|
+| 1 | right shin | hip |
+| 2 | left shin | forearm |
+| 3 | left thigh | upper arm |
+| 4 | right thigh | shoulder |
+| 5 | chest | chest |
+
+Note what that means: **the same unit is a different body part depending on which exercises are being
+done**, because the study used one configuration for leg movements and another for arm movements. So
+"unit 3 scores 0.835" does not mean the thigh is the best place to wear a sensor — the model can partly
+recognise *where it is* rather than *what is moving*.
+
+Our headline (0.643) mixes all 5 units. Training and testing on **one unit at a time** gives 0.59 to
+0.84 depending on which (0.69 on average). The only unit that means the same thing in both
+configurations is unit 5, the chest: **0.644**, essentially the same as the pooled 0.643. So pooling
+does not flatter the result, and the movement signal is real.
+
+For a watch, the honest reading is: no PTX sensor sat on a wrist, so none of this proves watch
+performance. RecoFit — one wrist-worn device — is the closest evidence we have, and your own
+recordings are the only real test.
 
 ## Three things a reviewer will poke at, and the answers
 

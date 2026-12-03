@@ -15,6 +15,8 @@ Chance = 0.125, dummy baseline = 0.125.
 | Window 1 s / 3 s | 0.587 / 0.666 | `results/e2_window_1s.json`, `results/e2_window_3s.json` |
 | With magnetometer / acc only | 0.669 / 0.577 | `results/channels.json` |
 | One sensor unit only: mean, range | 0.692, 0.590–0.835 | `results/e7_per_unit.json` |
+| Placement-clean unit only (u5 = chest in both configurations) | 0.644 | `results/e7_per_unit.json` |
+| PTX unit body placements | documented in paper Fig. 4 (two configurations) | `README.md`, section Data |
 | Scaler fitted globally vs in-fold (logistic regression) | 0.419 vs 0.419 | `results/scaler_leak.json` |
 | Trained upright, tested rotated | 0.145 | `results/e3_train_upright_test_rotated.json` |
 | Trained and tested rotated | 0.410 | `results/e3_random_rotation.json` |
@@ -41,4 +43,6 @@ Chance = 0.125, dummy baseline = 0.125.
   exercise. Neither is cheer.
 - That 0.643 is a product-grade accuracy. It is per 2-second window; see the coverage table for the
   product-honest framing.
-- Where exactly each PTX sensor unit was worn. We measured that the positions differ, not what they are.
+- That any PTX sensor was worn on a wrist, or that the per-unit ranking means one body position is
+  intrinsically best. Units 1–4 sit on a different body part in the leg configuration than in the arm
+  configuration, so their per-unit scores are confounded with location; only unit 5 is placement-clean.
