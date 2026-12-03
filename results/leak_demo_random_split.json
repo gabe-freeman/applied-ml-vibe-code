@@ -1,0 +1,7 @@
+{
+ "labelled": "LEAKY random-window split (not a generalisation estimate)",
+ "acc_mean": 0.9875,
+ "acc_std": 0.001,
+ "script": "evaluate.py",
+ "seed": 42
+}

@@ -1,0 +1,13 @@
+{
+ "frame_acc": 0.6447,
+ "recording_acc": 0.69,
+ "n_recordings": 200,
+ "smoothing": {
+  "3": 0.6519,
+  "5": 0.6594,
+  "9": 0.6653
+ },
+ "note": "recording_acc = one decision per 4-minute session (majority of its windows)",
+ "script": "evaluate.py",
+ "seed": 42
+}

@@ -1,0 +1,19 @@
+{
+ "model": "rf",
+ "n": 43770,
+ "features": 26,
+ "acc_mean": 0.3904,
+ "acc_std": 0.0414,
+ "macro_f1": 0.389,
+ "per_fold": [
+  0.3494,
+  0.4264,
+  0.3621,
+  0.4531,
+  0.3609
+ ],
+ "dummy_acc": 0.1249,
+ "chance": 0.125,
+ "script": "evaluate.py",
+ "seed": 42
+}

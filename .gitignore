@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datasets are downloaded by scripts/download_data.sh, not committed (~1.7 GB)
+data/
+
+# OS
+.DS_Store
+
+# Results ARE committed: they are the evidence behind every reported number.
+# Do not add results/ to this file.

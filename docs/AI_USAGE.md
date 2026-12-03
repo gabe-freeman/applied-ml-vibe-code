@@ -1,0 +1,78 @@
+# AI usage summary
+
+**CS 4320 Applied Machine Learning, Fall 2026 — Gabe Freeman & Garrett**
+
+This page is written from the actual session logs, not reconstructed afterwards. Every correction below
+has a measured number attached, because the interesting question is not "did we use AI" but "where did
+it lie to us, and how did we find out".
+
+## Tools used
+
+| Tool | Role |
+|---|---|
+| Hermes Agent (orchestrator, default profile) | Requirements, context gathering, routing, independent verification, documentation |
+| Antigravity `agy` (via a guarded `dev-agent` launcher, `code` profile) | Written plan in read-only consult mode, then implementation |
+| Claude (Garrett, earlier work) | Built the Magic card price predictor we later scrapped |
+| Claude Code / deep-learning critique pass | External review of our exercise-recognition design |
+
+## Workflow that worked
+
+1. **Plan before code.** The implementer was required to produce a plan in plan mode and return the
+   conversation ID, so the build could resume the same context instead of starting cold. The plan was
+   reviewed and hash-recorded before any code changed.
+2. **Separate the verifier.** The orchestrator never accepted the builder's report as evidence. It
+   re-ran the notebook, counted error cells, checked execution counts were monotonic, and re-queried
+   the Kaggle API for scores.
+3. **Guardrails in code, not in promises.** One evaluation function that only accepts subject-grouped
+   folds; the leaky split isolated in a function named `demonstrate_leak` whose JSON output carries
+   `"labelled": "LEAKY ... not a generalisation estimate"`. A rule that only lives in a prompt decays;
+   a rule that lives in a function signature does not.
+
+## Representative interactions
+
+**Planning prompt (condensed):**
+> "Produce the implementation plan for a notebook delivering the 14 course-template sections... Do not
+> write any code this run. Use the `agy` CLI in plan mode against this repo, and return its
+> `conversation_id` as a named deliverable so the build can resume the same context."
+
+**Verification prompt (condensed):**
+> "The build report is a claim, not evidence. Re-run the notebook, report the literal nbconvert exit
+> code, count error cells, and quote the Kaggle submissions table unedited."
+
+## AI output we corrected, with evidence
+
+1. **A wrong statistic, caught before it reached the notebook.** The planner reported that 86.8% of
+   passengers sat in label-homogeneous groups. Recomputing from the CSV gave **71.78%** of passengers
+   (87.18% of *groups*). Its aggregation had mis-aligned a passenger count against a group index. Had
+   we trusted it, a false number would have been printed in section 3 of a graded notebook.
+2. **A headline that depended on hardware we do not have.** Our first exercise result (0.675) used
+   accelerometer + gyroscope + **magnetometer**. A phone or watch has no reliable magnetometer indoors.
+   Measured ablation: **0.675 → 0.643** without it. The headline was changed, not the caveat.
+3. **A placeholder that survived into the graded artifact.** The first build left the literal text
+   ``` `winning_model_name` ``` in section 13 and described six completed submissions as "pending". An
+   independent audit caught both; a scoped fix run corrected the prose and re-executed the notebook.
+4. **A pre-fitted scaler claim we could test instead of argue about.** A reviewer warned that
+   standardisation might be fitted outside the cross-validation folds. It was already inside each fold;
+   we verified by running both: **0.419 vs 0.419**. The concern was right in principle and wrong here,
+   and we could say which because we measured it.
+5. **Orientation vulnerability we would not have found alone.** An external review predicted that raw
+   per-axis features would break if the device were rotated. Measured: **0.643 → 0.411** under random
+   3-D rotation, and gravity alignment recovered it only to 0.500. We then reported invariance as a
+   trade-off instead of a fix.
+
+## AI output we rejected
+
+- **The Magic card price predictor (built by an AI, scrapped by us).** Its own test period showed a
+  forecast miss of **10.09 pts against 10.30 for predicting no change**, a fair-value median error of
+  **42.4%**, and only 30.7% of cards within ±25%. We rejected a working, deployed AI-built application
+  because the evidence did not support presenting it.
+- **Leaderboard gaming on Kaggle.** The plan proposed and we refused pseudo-labelling and leaderboard
+  probing, despite a dense cluster at 0.833–0.841. The graded artifact rewards honest methodology, so
+  the extra ~0.03 was not worth undermining the argument.
+
+## What we would tell another team
+
+Front-load the context; make the AI show a plan before it writes anything; keep the model on the
+shortest leash for anything irreversible; and verify every number against the file that produced it. AI
+was strongest at scaffolding, ablations and documentation, and weakest exactly where it was most
+confident — a statistic it had aggregated itself.

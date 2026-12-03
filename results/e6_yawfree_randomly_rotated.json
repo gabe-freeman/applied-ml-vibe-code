@@ -1,0 +1,20 @@
+{
+ "model": "rf",
+ "n": 43770,
+ "features": 62,
+ "acc_mean": 0.5045,
+ "acc_std": 0.0266,
+ "macro_f1": 0.5028,
+ "per_fold": [
+  0.4839,
+  0.499,
+  0.4845,
+  0.5561,
+  0.499
+ ],
+ "dummy_acc": 0.1249,
+ "chance": 0.125,
+ "variant": "gravity + yaw-collapsed (randomly_rotated)",
+ "script": "evaluate.py",
+ "seed": 42
+}
