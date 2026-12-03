@@ -1,0 +1,31 @@
+{
+ "active": {
+  "accuracy": 0.6919,
+  "macro_precision": 0.6861,
+  "macro_recall": 0.6618,
+  "macro_f1": 0.6663,
+  "n_labels": 48,
+  "n_windows": 20295,
+  "predicted_as_same_group": 0.9427
+ },
+ "static": {
+  "accuracy": 0.5518,
+  "macro_precision": 0.5586,
+  "macro_recall": 0.5079,
+  "macro_f1": 0.5197,
+  "n_labels": 9,
+  "n_windows": 4150,
+  "predicted_as_same_group": 0.7275
+ },
+ "not exercise": {
+  "accuracy": 0.672,
+  "macro_precision": 0.5117,
+  "macro_recall": 0.4823,
+  "macro_f1": 0.4723,
+  "n_labels": 6,
+  "n_windows": 4341,
+  "predicted_as_same_group": 0.8493
+ },
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}

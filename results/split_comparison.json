@@ -1,0 +1,8 @@
+{
+ "split_by_person": 0.6686,
+ "random_split_LEAKY": 0.868,
+ "chance": 0.0159,
+ "dummy": 0.0486,
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}

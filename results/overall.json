@@ -1,0 +1,13 @@
+{
+ "accuracy": 0.6687,
+ "macro_precision": 0.6513,
+ "macro_recall": 0.6227,
+ "macro_f1": 0.6269,
+ "accuracy_per_fold_mean": 0.6686,
+ "accuracy_per_fold_std": 0.0315,
+ "chance": 0.0159,
+ "n_labels": 63,
+ "n_windows": 28786,
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}

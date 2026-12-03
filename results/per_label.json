@@ -1,0 +1,384 @@
+{
+ "per_label": [
+  {
+   "label": "Repetitive Stretching",
+   "recall": 0.0318,
+   "windows": 220,
+   "group": "static"
+  },
+  {
+   "label": "Rest",
+   "recall": 0.0667,
+   "windows": 135,
+   "group": "not exercise"
+  },
+  {
+   "label": "Static Stretch (at your own pace)",
+   "recall": 0.0867,
+   "windows": 450,
+   "group": "static"
+  },
+  {
+   "label": "Static stretch",
+   "recall": 0.1243,
+   "windows": 555,
+   "group": "static"
+  },
+  {
+   "label": "Tap Right Device",
+   "recall": 0.1703,
+   "windows": 411,
+   "group": "not exercise"
+  },
+  {
+   "label": "Dumbbell Row (knee on bench) (right arm)",
+   "recall": 0.1956,
+   "windows": 225,
+   "group": "active"
+  },
+  {
+   "label": "Walking lunge",
+   "recall": 0.2267,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Pushups",
+   "recall": 0.2987,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Lawnmower (left arm)",
+   "recall": 0.3238,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Triceps Kickback (knee on bench) (left arm)",
+   "recall": 0.3333,
+   "windows": 195,
+   "group": "active"
+  },
+  {
+   "label": "Wall Squat",
+   "recall": 0.3578,
+   "windows": 450,
+   "group": "static"
+  },
+  {
+   "label": "Dumbbell Row (knee on bench) (label spans both arms)",
+   "recall": 0.4,
+   "windows": 435,
+   "group": "active"
+  },
+  {
+   "label": "Triceps Kickback (knee on bench) (right arm)",
+   "recall": 0.4286,
+   "windows": 210,
+   "group": "active"
+  },
+  {
+   "label": "Triceps Kickback (knee on bench) (label spans both arms)",
+   "recall": 0.4289,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Dumbbell Row (knee on bench) (left arm)",
+   "recall": 0.4356,
+   "windows": 225,
+   "group": "active"
+  },
+  {
+   "label": "Squat",
+   "recall": 0.4453,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Sit-ups",
+   "recall": 0.448,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Arm Band Adjustment",
+   "recall": 0.4526,
+   "windows": 232,
+   "group": "not exercise"
+  },
+  {
+   "label": "Bicep Curl",
+   "recall": 0.496,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Lawnmower (right arm)",
+   "recall": 0.5111,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Tap Left Device",
+   "recall": 0.555,
+   "windows": 755,
+   "group": "not exercise"
+  },
+  {
+   "label": "Chest Press (rack)",
+   "recall": 0.5556,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Biceps Curl (band)",
+   "recall": 0.5758,
+   "windows": 330,
+   "group": "active"
+  },
+  {
+   "label": "Dumbbell Deadlift Row",
+   "recall": 0.5973,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Triceps extension (lying down)",
+   "recall": 0.6,
+   "windows": 330,
+   "group": "active"
+  },
+  {
+   "label": "Butterfly Sit-up",
+   "recall": 0.6115,
+   "windows": 435,
+   "group": "active"
+  },
+  {
+   "label": "Dynamic Stretch (at your own pace)",
+   "recall": 0.6253,
+   "windows": 435,
+   "group": "static"
+  },
+  {
+   "label": "Crunch",
+   "recall": 0.6267,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Walk",
+   "recall": 0.64,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Sit-up (hands positioned behind head)",
+   "recall": 0.6853,
+   "windows": 645,
+   "group": "active"
+  },
+  {
+   "label": "Lunge (alternating both legs, weight optional)",
+   "recall": 0.6899,
+   "windows": 645,
+   "group": "active"
+  },
+  {
+   "label": "Medicine Ball Slam",
+   "recall": 0.7,
+   "windows": 330,
+   "group": "active"
+  },
+  {
+   "label": "Non-Exercise",
+   "recall": 0.705,
+   "windows": 1410,
+   "group": "not exercise"
+  },
+  {
+   "label": "Running (treadmill)",
+   "recall": 0.7175,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Seated Back Fly",
+   "recall": 0.7244,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Squat (arms in front of body, parallel to ground)",
+   "recall": 0.7287,
+   "windows": 645,
+   "group": "active"
+  },
+  {
+   "label": "Lateral Raise",
+   "recall": 0.7444,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Pushup (knee or foot variation)",
+   "recall": 0.7455,
+   "windows": 660,
+   "group": "active"
+  },
+  {
+   "label": "Rowing machine",
+   "recall": 0.7485,
+   "windows": 330,
+   "group": "active"
+  },
+  {
+   "label": "Side Plank Right side",
+   "recall": 0.752,
+   "windows": 375,
+   "group": "static"
+  },
+  {
+   "label": "Russian Twist",
+   "recall": 0.7778,
+   "windows": 495,
+   "group": "active"
+  },
+  {
+   "label": "Dumbbell Squat (hands at side)",
+   "recall": 0.7956,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Squat Jump",
+   "recall": 0.7973,
+   "windows": 375,
+   "group": "active"
+  },
+  {
+   "label": "Burpee",
+   "recall": 0.8031,
+   "windows": 645,
+   "group": "active"
+  },
+  {
+   "label": "Squat (kettlebell / goblet)",
+   "recall": 0.8063,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Two-arm Dumbbell Curl (both arms, not alternating)",
+   "recall": 0.8167,
+   "windows": 660,
+   "group": "active"
+  },
+  {
+   "label": "Elliptical machine",
+   "recall": 0.8212,
+   "windows": 330,
+   "group": "active"
+  },
+  {
+   "label": "Band Pull-Down Row",
+   "recall": 0.8254,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Power Boat pose",
+   "recall": 0.8293,
+   "windows": 375,
+   "group": "static"
+  },
+  {
+   "label": "V-up",
+   "recall": 0.831,
+   "windows": 645,
+   "group": "active"
+  },
+  {
+   "label": "Dip",
+   "recall": 0.8364,
+   "windows": 660,
+   "group": "active"
+  },
+  {
+   "label": "Squat Rack Shoulder Press",
+   "recall": 0.8368,
+   "windows": 435,
+   "group": "active"
+  },
+  {
+   "label": "Fast Alternating Punches",
+   "recall": 0.8422,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Wall Ball",
+   "recall": 0.8493,
+   "windows": 345,
+   "group": "active"
+  },
+  {
+   "label": "Squat (hands behind head)",
+   "recall": 0.8508,
+   "windows": 315,
+   "group": "active"
+  },
+  {
+   "label": "Side Plank Left side",
+   "recall": 0.8613,
+   "windows": 375,
+   "group": "static"
+  },
+  {
+   "label": "Jump Rope",
+   "recall": 0.8644,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Overhead Triceps Extension",
+   "recall": 0.8992,
+   "windows": 615,
+   "group": "active"
+  },
+  {
+   "label": "Plank",
+   "recall": 0.9027,
+   "windows": 915,
+   "group": "static"
+  },
+  {
+   "label": "Kettlebell Swing",
+   "recall": 0.9178,
+   "windows": 450,
+   "group": "active"
+  },
+  {
+   "label": "Shoulder Press (dumbbell)",
+   "recall": 0.9364,
+   "windows": 645,
+   "group": "active"
+  },
+  {
+   "label": "Device on Table",
+   "recall": 0.9442,
+   "windows": 1398,
+   "group": "not exercise"
+  },
+  {
+   "label": "Jumping Jacks",
+   "recall": 0.9947,
+   "windows": 375,
+   "group": "active"
+  }
+ ],
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}
