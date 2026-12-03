@@ -47,7 +47,7 @@ it lie to us, and how did we find out".
    we trusted it, a false number would have been printed in section 3 of a graded notebook.
 2. **A headline that depended on hardware we do not have.** Our first exercise result (0.675) used
    accelerometer + gyroscope + **magnetometer**. A phone or watch has no reliable magnetometer indoors.
-   Measured ablation: **0.675 → 0.643** without it. The headline was changed, not the caveat.
+   Measured ablation: **0.669 → 0.643** without it (0.675 in the first prototype run). The headline was changed, not the caveat.
 3. **A placeholder that survived into the graded artifact.** The first build left the literal text
    ``` `winning_model_name` ``` in section 13 and described six completed submissions as "pending". An
    independent audit caught both; a scoped fix run corrected the prose and re-executed the notebook.
@@ -56,16 +56,21 @@ it lie to us, and how did we find out".
    we verified by running both: **0.419 vs 0.419**. The concern was right in principle and wrong here,
    and we could say which because we measured it.
 5. **Orientation vulnerability we would not have found alone.** An external review predicted that raw
-   per-axis features would break if the device were rotated. Measured: **0.643 → 0.411** under random
-   3-D rotation, and gravity alignment recovered it only to 0.500. We then reported invariance as a
-   trade-off instead of a fix.
+   per-axis features would break if the device were rotated. Our first measurement (0.643 → 0.411)
+   rotated the training windows too. A later review (Claude Code) measured the case the docs described —
+   trained as worn, tested rotated — and it is **0.145**, near chance. Gravity alignment reaches 0.501 and
+   full invariance a stable 0.509. We report invariance as a trade-off instead of a fix.
+6. **Code that couldn't run from a fresh clone, and a feature bug.** The same review found every script
+   read data from a hard-coded `/tmp/ptx` folder that the download script never created, and that the
+   fully invariant features mixed accelerometer and gyroscope values in one magnitude. Both were fixed,
+   the scripts became two notebooks over one shared module, and every result was regenerated.
 
 ## AI output we rejected
 
-- **The Magic card price predictor (built by an AI, scrapped by us).** Its own test period showed a
-  forecast miss of **10.09 pts against 10.30 for predicting no change**, a fair-value median error of
-  **42.4%**, and only 30.7% of cards within ±25%. We rejected a working, deployed AI-built application
-  because the evidence did not support presenting it.
+- **The Magic card price predictor (built with AI, set aside by us).** On its last 12 months the
+  forecast missed by **10.09 pts against 10.30 for predicting no change** (9.84 retrained monthly), with a
+  fair-value median error of **42.4%**. The edge was real but small, so we chose a problem where a model
+  has more to learn.
 - **Leaderboard gaming on Kaggle.** The plan proposed and we refused pseudo-labelling and leaderboard
   probing, despite a dense cluster at 0.833–0.841. The graded artifact rewards honest methodology, so
   the extra ~0.03 was not worth undermining the argument.

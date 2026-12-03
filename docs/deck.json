@@ -116,7 +116,7 @@
     },
     {
       "layout": "title_content",
-      "title": "We scrapped a project",
+      "title": "Why we switched projects",
       "bullets": [
         {
           "size": 16,
@@ -124,22 +124,18 @@
         },
         {
           "size": 16,
-          "text": "Its own test period: forecast miss 10.09 vs 10.30 for 'no change' — a 2% edge."
+          "text": "Last 12 months: forecast miss 10.09 vs 10.30 for 'no change'; 9.84 retrained monthly, better in 12/12 months."
         },
         {
           "size": 16,
-          "text": "Fair value: median error 42.4%; only 30.7% of cards within ±25%."
+          "text": "Fair value: median error 42.4%. A real edge, but small: most card prices barely move."
         },
         {
           "size": 16,
-          "text": "Audit: 75% of daily prices never move; corr(trailing 7d, forward 7d) = −0.009."
-        },
-        {
-          "size": 16,
-          "text": "So we changed problems rather than defend a claim we could not support."
+          "text": "So we chose a problem where a model has more to learn."
         }
       ],
-      "notes": "Strongest credibility slide. Don't rush it. The point: we measured our own failure instead of hiding it."
+      "notes": "Don't rush it. The point: we measured the edge over the naive baseline before deciding what the project was worth."
     },
     {
       "layout": "title_content",
@@ -170,27 +166,27 @@
       "bullets": [
         {
           "size": 16,
-          "text": "PTX uses two configurations; the same unit number is a different body part in each (paper Fig. 4)."
+          "text": "PTX defines two configurations: same unit number is a different body part in each (paper Fig. 4)."
         },
         {
           "size": 16,
-          "text": "No wrist sensor — the closest is the forearm, so PTX cannot validate a watch."
+          "text": "No wrist sensor — the closest is the forearm, so PTX cannot prove watch performance."
         },
         {
           "size": 16,
-          "text": "Chest unit is identical in both configurations: chest-only 0.632 vs 0.643 for all five."
+          "text": "Chest (u5) is identical in both configurations: 0.644 vs 0.643 pooled."
         },
         {
           "level": 1,
           "size": 14,
-          "text": "So the placement confound is worth ~1 point: the movement signal is real."
+          "text": "Pooling doesn't flatter us, and the movement signal is real."
         },
         {
           "size": 16,
-          "text": "Arm exercises only (chance 0.33): upper arm 0.892, forearm 0.710, chest 0.669."
+          "text": "Units 1–4 change location between configs, so their per-unit scores are confounded."
         }
       ],
-      "notes": "Answer to the obvious question: where was the sensor? Two configs, no wrist. The honest watch answer: probably works for big repeating movements, weaker than the headline, and untested on our own watches. The chest-only control is what makes the 0.643 credible."
+      "notes": "The question a sharp grader asks: where was the sensor? Two configurations, no wrist. u3's 0.835 is inflated by the location cue, not evidence that the thigh is the best sensor; u5 (chest in both) is the only placement-clean number at 0.644. For a watch: RecoFit is the honest proxy, and our own recordings are the only real test."
     },
     {
       "layout": "title_only",
@@ -216,7 +212,7 @@
           "width": 8.4
         }
       ],
-      "notes": "94 people, 63 classes, chance 1.6%, we get 66%. Jumping jacks 0.98, shoulder press 0.95. Static stretch 0.10, rest 0.07. The model keys on repeating motion; posture has no signature to transfer."
+      "notes": "94 people, 63 classes, chance 1.6%, we get 67%. Jumping jacks 0.99, shoulder press 0.94. Static stretch 0.09–0.12, rest 0.07. The model keys on repeating motion; posture has no signature to transfer."
     },
     {
       "layout": "title_only",
@@ -229,7 +225,7 @@
           "width": 8.4
         }
       ],
-      "notes": "Rotate the device: 0.64 → 0.41. Gravity alignment recovers it to 0.50; full invariance is stable at 0.50. Invariance costs accuracy because orientation itself carries signal."
+      "notes": "Train as worn, test rotated: 0.64 → 0.14, near chance. Training on rotated data: 0.41; gravity alignment: 0.50; full invariance is stable at 0.51 whichever way it's worn. Invariance costs accuracy because orientation itself carries signal."
     },
     {
       "layout": "title_only",
@@ -242,7 +238,7 @@
           "width": 8.4
         }
       ],
-      "notes": "Answer only the most confident 20.8% of windows and accuracy is 89.7%. Product framing: a classifier that declines to answer, not one that is always right."
+      "notes": "Answer only the most confident 20.9% of windows and accuracy is 89.8%. Product framing: a classifier that declines to answer, not one that is always right."
     },
     {
       "layout": "title_content",
@@ -258,7 +254,7 @@
         },
         {
           "size": 16,
-          "text": "Corrected: the first headline (0.675) needed a magnetometer; without it, 0.643."
+          "text": "Corrected: the first headline (0.675) needed a magnetometer; without it, 0.643. A review also found the rotation test was mis-described (real case: 0.145)."
         },
         {
           "size": 16,

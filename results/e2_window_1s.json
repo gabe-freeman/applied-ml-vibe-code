@@ -1,22 +1,24 @@
 {
+ "evaluation": "leave-one-subject-out",
  "model": "rf",
- "n": 91465,
- "features": 80,
- "acc_mean": 0.586,
- "acc_std": 0.0399,
- "macro_f1": 0.587,
+ "n_windows": 91465,
+ "n_features": 80,
+ "n_subjects": 5,
+ "n_classes": 8,
+ "acc_mean": 0.5867,
+ "acc_std": 0.0402,
+ "macro_f1": 0.5878,
  "per_fold": [
-  0.5997,
-  0.645,
-  0.5858,
-  0.5788,
-  0.5209
+  0.6003,
+  0.6465,
+  0.5869,
+  0.5783,
+  0.5215
  ],
  "dummy_acc": 0.1249,
  "chance": 0.125,
  "window_s": 1.0,
  "hop_s": 0.5,
- "build_seconds": 229.5,
- "script": "evaluate.py",
+ "source": "02_evaluation.ipynb",
  "seed": 42
 }

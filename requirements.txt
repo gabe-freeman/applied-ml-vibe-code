@@ -6,3 +6,5 @@ matplotlib
 seaborn
 shap
 kaggle
+jupyter
+nbconvert

@@ -14,7 +14,7 @@ watch, on **our** bodies? This is not a generalisation study. n=2, and we say so
    and we record the actual rate so the pipeline can resample rather than assume).
 5. Wear the watch the same way for every recording — same wrist, same position above the wrist bone.
    Consistency matters more than which position you pick, because the features are orientation-sensitive
-   and we measured that (rotating windows costs 23 points).
+   and we measured that (a model trained on one orientation falls to 14.5%, near chance, when the sensor is rotated).
 
 ## What to record
 

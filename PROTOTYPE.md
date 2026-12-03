@@ -1,5 +1,9 @@
 # Prototype log — night of 2026-12-02
 
+> **Historical log.** The numbers below are from the first prototype scripts, which have since been
+> replaced by `01_data_and_features.ipynb` and `02_evaluation.ipynb`. Current numbers are in `README.md`
+> and `CLAIMS.md`.
+
 Purpose: decide whether the pivot is viable *before* committing to it, and record what was measured
 rather than what was assumed.
 

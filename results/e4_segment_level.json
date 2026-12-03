@@ -1,13 +1,11 @@
 {
- "frame_acc": 0.6447,
- "recording_acc": 0.69,
+ "frame_acc": 0.6441,
+ "vote_3_windows": 0.6513,
+ "vote_5_windows": 0.659,
+ "vote_9_windows": 0.6644,
+ "recording_acc": 0.6912,
  "n_recordings": 200,
- "smoothing": {
-  "3": 0.6519,
-  "5": 0.6594,
-  "9": 0.6653
- },
- "note": "recording_acc = one decision per 4-minute session (majority of its windows)",
- "script": "evaluate.py",
+ "note": "recording_acc = one label per recording (one person, one exercise, one sensor unit), by majority of its windows",
+ "source": "02_evaluation.ipynb",
  "seed": 42
 }
