@@ -1,0 +1,19 @@
+{
+ "windows": 28786,
+ "features": 80,
+ "people": 94,
+ "labels": 63,
+ "hours_used": 8.0,
+ "labels_per_group": {
+  "active": 48,
+  "not exercise": 6,
+  "static": 9
+ },
+ "windows_per_group": {
+  "active": 20295,
+  "not exercise": 4341,
+  "static": 4150
+ },
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}

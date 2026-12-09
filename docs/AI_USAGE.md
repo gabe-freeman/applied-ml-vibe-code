@@ -64,6 +64,11 @@ it lie to us, and how did we find out".
    read data from a hard-coded `/tmp/ptx` folder that the download script never created, and that the
    fully invariant features mixed accelerometer and gyroscope values in one magnitude. Both were fixed,
    the scripts became two notebooks over one shared module, and every result was regenerated.
+7. **Sensor numbers that weren't body positions.** Checking the original physical-therapy paper showed its
+   five sensors were moved between a leg setup (exercises 1–5) and an arm setup (exercises 6–8), so
+   "sensor u3" meant the thigh for some exercises and the upper arm for others, and the setup itself
+   hinted at the answer. We dropped that dataset and rebuilt the project on RecoFit, where one sensor
+   stays on the forearm for every exercise.
 
 ## AI output we rejected
 

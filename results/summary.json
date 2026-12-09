@@ -1,0 +1,14 @@
+{
+ "people / hours recorded": "94 / 78.1",
+ "windows used / labels": "28,786 / 63",
+ "chance (63 labels)": "0.0159",
+ "overall, split by person (63 labels)": "0.6687",
+ "overall macro F1": "0.6269",
+ "active windows, same model": "0.6919",
+ "static windows, same model": "0.5518",
+ "not-exercise windows, same model": "0.672",
+ "active-only model (48 labels)": "0.7128",
+ "active-only model macro F1": "0.6864",
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}

@@ -1,6 +1,0 @@
-{
- "scaler_fit_on_all_data": 0.4188,
- "scaler_fit_inside_each_fold": 0.4188,
- "source": "02_evaluation.ipynb",
- "seed": 42
-}

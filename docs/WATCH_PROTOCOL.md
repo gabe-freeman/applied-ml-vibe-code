@@ -13,8 +13,8 @@ watch, on **our** bodies? This is not a generalisation study. n=2, and we say so
 4. Set the sampling rate as high as the app allows (50 Hz matches RecoFit; anything ≥25 Hz is usable,
    and we record the actual rate so the pipeline can resample rather than assume).
 5. Wear the watch the same way for every recording — same wrist, same position above the wrist bone.
-   Consistency matters more than which position you pick, because the features are orientation-sensitive
-   and we measured that (a model trained on one orientation falls to 14.5%, near chance, when the sensor is rotated).
+   Consistency matters more than which position you pick, because the features depend on the sensor's
+   angle to gravity: RecoFit was recorded with the armband on the forearm, so wear the watch the same way.
 
 ## What to record
 
@@ -37,8 +37,8 @@ Rules that make the data usable:
 - **Same pace within a set.** Do not speed up at the end; we are testing recognition, not fitness.
 - **Note the actual rep count** for each set in the manifest below — it is the only way to validate
   repetition counting, and we currently have no validated rep counter.
-- **Do not skip the rest clip** if you have time: 30 s standing still is the "none of the above" class
-  the PTX dataset lacks.
+- **Do not skip the rest clip** if you have time: 30 s standing still is the "none of the above" class,
+  and rest is one of the labels the model finds hardest.
 
 ## Naming and export
 

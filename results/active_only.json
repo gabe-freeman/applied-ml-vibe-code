@@ -1,0 +1,26 @@
+{
+ "same_model": {
+  "accuracy": 0.6919,
+  "macro_precision": 0.6861,
+  "macro_recall": 0.6618,
+  "macro_f1": 0.6663,
+  "n_labels": 48,
+  "n_windows": 20295,
+  "predicted_as_same_group": 0.9427,
+  "how": "same 63-label model, active windows only"
+ },
+ "retrained": {
+  "accuracy": 0.7128,
+  "macro_precision": 0.6981,
+  "macro_recall": 0.6847,
+  "macro_f1": 0.6864,
+  "accuracy_per_fold_mean": 0.7128,
+  "accuracy_per_fold_std": 0.0259,
+  "chance": 0.0208,
+  "n_labels": 48,
+  "n_windows": 20295,
+  "how": "model trained and tested on active labels only"
+ },
+ "source": "exercise_recognition.ipynb",
+ "seed": 42
+}
